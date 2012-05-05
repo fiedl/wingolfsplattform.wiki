@@ -43,11 +43,13 @@ http://www.asconix.com/howtos/debian/ruby-rails-rvm-debian-howto
 `bundle install` löst einen Fehler aus. Gleicher Fehler wird ausgelöst, wenn man in einem Ruby-Skript `require "openssl"` verwendet.
 
 Zunächst muss openssl installiert werden und dann ruby. Siehe:
-* http://stackoverflow.com/questions/9021208/rvm-ruby-on-rails-issue-openssl
-* https://rvm.io/packages/openssl/
+http://stackoverflow.com/questions/9021208/rvm-ruby-on-rails-issue-openssl,
+https://rvm.io/packages/openssl/
 
-     # aptitude install openssl
-     # which openssl
-     /usr/bin/openssl
-     # rvm reinstall 1.9.3 --with-openssl-dir=/usr/bin
+    # aptitude install openssl
+    # which openssl
+    /usr/bin/openssl
+    # rvm reinstall 1.9.3 --with-openssl-dir=/usr/bin
 
+
+.
