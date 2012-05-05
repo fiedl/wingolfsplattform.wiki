@@ -24,12 +24,17 @@ dar.
     # uname -mrs
     Linux 2.6.32-5-amd64 x86_64
 
-# Zugang
+## Zugang
 
     $ ssh root@ruby.deiszner.de
     # su rubyuser
 
 Das Passwort ist bei Deißner oder Fiedlschuster zu erfragen.
+
+## Ruby-Setup (Deißner)
+
+Ruby- und RVM-Setup nach diesem Tutorial:
+http://www.asconix.com/howtos/debian/ruby-rails-rvm-debian-howto
 
 
 
