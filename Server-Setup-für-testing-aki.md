@@ -1,3 +1,5 @@
+# Server-Setup für testing-aki
+
 Um auch denjenigen Mitgliedern des AK Internet, die keine lokale Entwicklungsumgebung aufgesetzt haben, die Möglichkeit zu geben, die Plattform zu testen, wurde ein entsprechender Test-Server aufgesetzt. 
 
 Dieser Artikel dokumentiert den Vorgang, damit die Erfahrungen für den Setup des Produktionsservers verwendet werden können. 
@@ -21,4 +23,13 @@ dar.
 
     # uname -mrs
     Linux 2.6.32-5-amd64 x86_64
+
+# Zugang
+
+    $ ssh root@ruby.deiszner.de
+    # su rubyuser
+
+Das Passwort ist bei Deißner oder Fiedlschuster zu erfragen.
+
+
 
