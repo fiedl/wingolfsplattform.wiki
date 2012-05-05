@@ -31,10 +31,14 @@ dar.
 
 Das Passwort ist bei Deißner oder Fiedlschuster zu erfragen.
 
-## Ruby-Setup (Deißner)
+## Ruby-Setup 
+
+### Vorbereitung (Deißner)
 
 Ruby- und RVM-Setup nach diesem Tutorial:
 http://www.asconix.com/howtos/debian/ruby-rails-rvm-debian-howto
 
+### openssl
 
+Zunächst muss openssl installiert werden und dann ruby. Siehe: 
 
