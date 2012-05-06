@@ -24,6 +24,8 @@ dar.
     # uname -mrs
     Linux 2.6.32-5-amd64 x86_64
 
+Das Host-System führt täglich um 5:55 Uhr eine Datensicherung durch, weswegen der Testserver zu dieser Zeit für einige Minuten heruntergefahren wird.
+
 ## Zugang
 
     $ ssh root@ruby.deiszner.de
@@ -51,11 +53,3 @@ https://rvm.io/packages/openssl/
     /usr/bin/openssl
     # rvm reinstall 1.9.3 --with-openssl-dir=/usr/bin
 
-
-.
-
-Broadcast message from root@server4.deiszner.de (Sun May  6 05:55:01 2012):
-Power button pressed 
-The system is going down for system halt NOW!
-Connection to ruby.deiszner.de closed by remote host.
-Connection to ruby.deiszner.de closed.
