@@ -52,3 +52,12 @@ https://rvm.io/packages/openssl/.
     /usr/bin/openssl
     # rvm reinstall 1.9.3 --with-openssl-dir=/usr/bin
 
+Das half nicht.
+
+    $ rvm pkg install openssl
+    $ rvm reinstall 1.9.2 --with-openssl-dir=$rvm_path/usr
+
+Das Paket openssl ließ sich jedoch nicht installieren, da ein 64-bit-Paket fehlte.
+
+    # aptitude install libc6-dev-amd64
+
