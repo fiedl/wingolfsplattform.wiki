@@ -42,6 +42,6 @@ http://www.asconix.com/howtos/debian/ruby-rails-rvm-debian-howto
 
 ### Installation von RVM
 
-Nachdem mit diesem Setup verschiedene Fehler auftraten, insbesondere +rails+ und +bundle+ nicht funktionierten, ein neuer Versuch:
+Nachdem mit diesem Setup verschiedene Fehler auftraten, insbesondere `rails` und `bundle` nicht funktionierten, ein neuer Versuch:
 
 http://www.ruby-auf-schienen.de/buch/rails3-install-debian.html
