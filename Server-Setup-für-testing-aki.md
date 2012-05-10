@@ -40,24 +40,8 @@ Das Passwort ist bei Deißner oder Fiedlschuster zu erfragen.
 Ruby- und RVM-Setup nach diesem Tutorial:
 http://www.asconix.com/howtos/debian/ruby-rails-rvm-debian-howto
 
-### openssl
+### Installation von RVM
 
-`bundle install` löst einen Fehler aus. Gleicher Fehler wird ausgelöst, wenn man in einem Ruby-Skript `require "openssl"` verwendet.
+Nachdem mit diesem Setup verschiedene Fehler auftraten, insbesondere +rails+ und +bundle+ nicht funktionierten, ein neuer Versuch:
 
-Zunächst muss openssl installiert werden und dann ruby. Siehe:
-https://rvm.io/packages/openssl/.
-
-    # aptitude install openssl
-    # which openssl
-    /usr/bin/openssl
-    # rvm reinstall 1.9.3 --with-openssl-dir=/usr/bin
-
-Das half nicht.
-
-    $ rvm pkg install openssl
-    $ rvm reinstall 1.9.2 --with-openssl-dir=$rvm_path/usr
-
-Das Paket openssl ließ sich jedoch nicht installieren, da ein 64-bit-Paket fehlte.
-
-    # aptitude install libc6-dev-amd64
-
+http://www.ruby-auf-schienen.de/buch/rails3-install-debian.html
