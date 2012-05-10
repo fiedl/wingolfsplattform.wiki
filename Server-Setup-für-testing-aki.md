@@ -60,3 +60,8 @@ http://www.ruby-auf-schienen.de/buch/rails3-install-debian.html
     $ gem install rails
 
 Zum automatischen Start habe ich `source ~/.rvm/scripts/'rvm'` in `.bashrc` von rubyuser aufgenommen.
+
+### gem-Installation
+
+Aufgrund eines openssl-Fehlers funktioniert das `bundle`-Kommando nicht. Daher manuelle Installation der gems: `gem install sass --version 3.1.15` et cetera.
+
