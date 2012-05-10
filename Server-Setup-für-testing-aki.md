@@ -40,7 +40,7 @@ Das Passwort ist bei Deißner oder Fiedlschuster zu erfragen.
 Ruby- und RVM-Setup nach diesem Tutorial:
 http://www.asconix.com/howtos/debian/ruby-rails-rvm-debian-howto
 
-### Installation von RVM
+### Installation von RVM, Ruby und Rails
 
 Nachdem mit diesem Setup verschiedene Fehler auftraten, insbesondere `rails` und `bundle` nicht funktionierten, ein neuer Versuch: 
 http://www.ruby-auf-schienen.de/buch/rails3-install-debian.html
