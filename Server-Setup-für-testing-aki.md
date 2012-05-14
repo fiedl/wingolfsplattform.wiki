@@ -83,6 +83,10 @@ Jetzt einige Skripte laufen lassen, um einige grundlegende Datenbank-Objekte zu 
 
     $ rake bootstrap:all
 
+Assetts (CSS, Javascript, etc.) vorbereiten:
+
+    $ rake assets:precompile
+
 ### Server starten
 
 Jetzt sollte bereits das erste (noch wenig performante) Test-System lauffähig sein.
