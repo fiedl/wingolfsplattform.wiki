@@ -32,6 +32,14 @@ Das Passwort ist bei Deißner oder Fiedlschuster zu erfragen.
     # mv /etc/profile.d/locale.sh /root/etc-profile-d-locale-sh-deak
     # pacman -Su
 
+## MySQL
+
+    # pacman -S mysql
+    # rc.d start mysqld
+    # mysql_secure_installation
+
+Außerdem dem `mysqld` in die `/etc/rc.conf` eintragen, damit er automatisch startet.
+
 ## Ruby on Rails
 
     # pacman -S ruby
@@ -45,9 +53,17 @@ Danach kann Rails installiert werden:
 
 ## gems des Projektes installieren
 
-Der Projektordner `wingolfsplattform` o.ä. kann direkt im Home-Verzeichnis des neuen Benutzers angelegt werden: `/home/rubyuser/wingolfsplattform`.
+Der Projektordner `wingolfsplattform` o.ä. kann direkt im Home-Verzeichnis des neuen Benutzers angelegt werden: `/home/rubyuser/wingolfsplattform`. Hier hinein das Projekt laden, inkl. `Gemfile`. 
 
-In diesem Ordner können dann die gems (Pakete für Ruby) installiert werden:
+Die `.bashrc` von `rubyuser` muss angepasst werden:
+    $ cat /home/rubyuser/.bashrc
+    ...
+    export RAILS_ENV='testing-aki'
+    export PATH=$PATH:/home/rubyuser/.gem/ruby/1.9.1/bin
+
+Die lokale Datenbankkonfiguration in `config/database.yml` im Abschnitt `testing-aki` auf die lokale Datenbank anpassen.
+
+Im Projekt-Ordner können dann die gems (Pakete für Ruby) installiert werden:
 
     $ cd /home/rubyuser/wingolfsplattform
     $ bundle
