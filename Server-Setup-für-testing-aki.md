@@ -74,6 +74,7 @@ Im Projekt-Ordner können dann die gems (Pakete für Ruby) installiert werden:
 Damit später die Assets präkompiliert werden können, wird noch eine javascript-Umgebung benötigt:
 
     $ gem install execjs
+    $ gem install therubyracer
 
 ### Lokale Datenbank auf das Projekt vorbereiten
 
