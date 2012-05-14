@@ -81,10 +81,7 @@ Im Projekt-Ordner können dann die gems (Pakete für Ruby) installiert werden:
 
 Jetzt einige Skripte laufen lassen, um einige grundlegende Datenbank-Objekte zu erstellen, z.B. die Gruppe `Jeder`:
 
-    $ rake bootstrap:basic_groups
-    $ rake bootstrap:import_wingolf_am_hochschulort_groups
-    $ rake bootstrap:import_sub_structure_of_wingolf_am_hochschulort_groups
-    $ rake bootstrap:basic_nav_node_properties
+    $ rake bootstrap:all
 
 ### Server starten
 
