@@ -49,6 +49,7 @@ Außerdem dem `mysqld` in die `/etc/rc.conf` eintragen, damit er automatisch sta
 
     # pacman -S ruby
     # pacman -S libxml2 libxslt
+    # pacman -S pwgen
 
 Um nun Ruby auszuführen, einen Benutzer `rubyuser` erstellt, für den `sudo`-Rechte eingeräumt werden müssen. (Unter Archlinux: Zur Gruppe `wheel` hinzufügen und diese via `visudo` mit `sudo`-Rechten ausstatten.)
 Danach kann Rails installiert werden:
