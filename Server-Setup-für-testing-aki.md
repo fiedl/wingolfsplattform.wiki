@@ -7,7 +7,9 @@ Dieser Artikel dokumentiert den Vorgang, damit die Erfahrungen für den Setup de
 ## Test-Umgebung
 
 Die Test-Plattform ist zu erreichen unter:
-http://ruby.deiszner.de
+http://ruby.deiszner.de:3000/users/
+
+HTTP-Benutzer: `aki`, Passwort: `deleted-string`
 
 Diese Umgebung stellt den Stand des Branches [testing-aki](https://github.com/fiedl/wingolfsplattform/tree/testing-aki)
 dar.
