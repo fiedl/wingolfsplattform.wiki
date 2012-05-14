@@ -56,6 +56,7 @@ Danach kann Rails installiert werden:
 Der Projektordner `wingolfsplattform` o.ä. kann direkt im Home-Verzeichnis des neuen Benutzers angelegt werden: `/home/rubyuser/wingolfsplattform`. Hier hinein das Projekt laden, inkl. `Gemfile`. 
 
 Die `.bashrc` von `rubyuser` muss angepasst werden:
+
     $ cat /home/rubyuser/.bashrc
     ...
     export RAILS_ENV='testing-aki'
