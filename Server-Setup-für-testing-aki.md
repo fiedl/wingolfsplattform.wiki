@@ -71,6 +71,10 @@ Im Projekt-Ordner können dann die gems (Pakete für Ruby) installiert werden:
     $ cd /home/rubyuser/wingolfsplattform
     $ bundle
 
+Damit später die Assets präkompiliert werden können, wird noch eine javascript-Umgebung benötigt:
+
+    $ gem install execjs
+
 ### Lokale Datenbank auf das Projekt vorbereiten
 
     $ cd /home/rubyuser/wingolfsplattform
