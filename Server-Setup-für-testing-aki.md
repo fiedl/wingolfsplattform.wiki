@@ -35,10 +35,20 @@ Das Passwort ist bei Deißner oder Fiedlschuster zu erfragen.
 ## Ruby on Rails
 
     # pacman -S ruby
+    # pacman -S libxml2 libxslt
 
 Um nun Ruby auszuführen, einen Benutzer `rubyuser` erstellt, für den `sudo`-Rechte eingeräumt werden müssen. (Unter Archlinux: Zur Gruppe `wheel` hinzufügen und diese via `visudo` mit `sudo`-Rechten ausstatten.)
 Danach kann Rails installiert werden:
 
     # su rubyuser
     $ gem install rails
+
+## gems des Projektes installieren
+
+Der Projektordner `wingolfsplattform` o.ä. kann direkt im Home-Verzeichnis des neuen Benutzers angelegt werden: `/home/rubyuser/wingolfsplattform`.
+
+In diesem Ordner können dann die gems (Pakete für Ruby) installiert werden:
+
+    $ cd /home/rubyuser/wingolfsplattform
+    $ bundle
 
