@@ -51,7 +51,7 @@ Danach kann Rails installiert werden:
     # su rubyuser
     $ gem install rails
 
-## gems des Projektes installieren
+## Projekt vorbereiten und gems installieren
 
 Der Projektordner `wingolfsplattform` o.ä. kann direkt im Home-Verzeichnis des neuen Benutzers angelegt werden: `/home/rubyuser/wingolfsplattform`. Hier hinein das Projekt laden, inkl. `Gemfile`. 
 
@@ -68,4 +68,11 @@ Im Projekt-Ordner können dann die gems (Pakete für Ruby) installiert werden:
 
     $ cd /home/rubyuser/wingolfsplattform
     $ bundle
+
+## Lokale Datenbank auf das Projekt vorbereiten
+
+    $ rake db:create
+    $ rake db:migrate
+
+(Oder statt `db:migrate` das entsprechende Dumping, falls dies in der Entwicklugnsumgebung vorbereitet wurde.)
 
