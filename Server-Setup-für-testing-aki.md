@@ -91,3 +91,8 @@ Jetzt sollte bereits das erste (noch wenig performante) Test-System lauffähig s
     $ cd /home/rubyuser/wingolfsplattform
     $ rails server
 
+### Test-Seite aufrufen
+
+http://ruby.deiszner.de:3000/users/
+
+HTTP-Benutzer: `aki`, Passwort: `deleted-string`
