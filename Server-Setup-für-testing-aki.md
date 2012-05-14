@@ -71,10 +71,18 @@ Im Projekt-Ordner können dann die gems (Pakete für Ruby) installiert werden:
 
 ### Lokale Datenbank auf das Projekt vorbereiten
 
+    $ cd /home/rubyuser/wingolfsplattform
     $ rake db:create
     $ rake db:migrate
 
 (Oder statt `db:migrate` das entsprechende Dumping, falls dies in der Entwicklugnsumgebung vorbereitet wurde.)
+
+Jetzt einige Skripte laufen lassen, um einige grundlegende Datenbank-Objekte zu erstellen, z.B. die Gruppe `Jeder`:
+
+    $ rake bootstrap:basic_groups
+    $ rake bootstrap:import_wingolf_am_hochschulort_groups
+    $ rake bootstrap:import_sub_structure_of_wingolf_am_hochschulort_groups
+    $ rake bootstrap:basic_nav_node_properties
 
 ### Server starten
 
