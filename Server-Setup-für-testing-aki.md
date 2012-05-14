@@ -15,7 +15,7 @@ Diese Umgebung stellt den Stand des Branches [testing-aki](https://github.com/fi
 dar.
 
 **Achtung**: Wenn der "Server nicht gefunden" werden kann: @Sebastian Deißner:
-Als ´rubyuser´ einloggen, in das Verzeichnis der Wingolfsplattform gehen unter `/home/rubyuser/*wingolfsplattform*/`, dort `rails server` ausführen und den Prozess laufen lassen, solange ihr ihn braucht.
+Als `rubyuser` einloggen, in das Verzeichnis der Wingolfsplattform gehen unter `/home/rubyuser/*wingolfsplattform*/`, dort `rails server` ausführen und den Prozess laufen lassen, solange ihr ihn braucht.
 
 ## Setup-Protokoll
 
