@@ -17,11 +17,11 @@ dar.
 **Achtung**: Wenn der "Server nicht gefunden" werden kann: @Sebastian Deißner:
 Als `rubyuser` einloggen, in das Verzeichnis der Wingolfsplattform gehen unter `/home/rubyuser/*wingolfsplattform*/`, dort `rails server` ausführen und den Prozess laufen lassen, solange ihr ihn braucht.
 
-## Setup-Protokoll
-
 ## Maschine und Betriebssystem
     # uname -a
     Linux myhost 3.0-ARCH #1 SMP PREEMPT Wed Aug 17 20:24:07 UTC 2011 i686 GNU/Linux
+
+## Grundlegender WebRick-Setup
 
 ### Zugang
 
@@ -108,3 +108,20 @@ Jetzt sollte bereits das erste (noch wenig performante) Test-System lauffähig s
 http://ruby.deiszner.de:3000/users/
 
 HTTP-Benutzer: `aki`, Passwort: `deleted-string`
+
+## Performance-Verbesserung mit Mongrel
+
+    $ gem install mongrel --pre
+
+Im Moment ist mit `ruby 1.9.3p194` die Installation der Vorab-Version von `mongrel` (`--pre`) erforderlich, da die Installation sonst fehlschlägt.
+
+Aufruf des Servers:
+
+    $ mongrel_rails start
+
+Aufruf der Test-Seite:
+
+http://ruby.deiszner.de:3000/users/
+
+HTTP-Benutzer: `aki`, Passwort: `deleted-string`
+
