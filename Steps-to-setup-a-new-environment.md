@@ -15,7 +15,5 @@ Start it using:
 
 Now, you can visit the environment's site:
 
-http://localhost:3000/users/
-
-(or whatever ip you are using.)
+[[http://localhost:3000/users/]]
 
