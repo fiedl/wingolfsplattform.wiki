@@ -30,7 +30,8 @@ Die virtuelle Maschine starten und einloggen:
     $ vagrant up
     $ vagrant ssh
 
-Benutzer für Puppet schaffen:
+## Schnitstelle zu Puppet
 
-    # useradd --comment "Puppet" --no-create-home --system --shell /bin/false puppet
+    server-testing-aki-app# useradd --comment "Puppet" --no-create-home --system --shell /bin/false puppet
+    server-testing-aki-app# gem install puppet -v 2.7.12 --no-rdoc --no-ri
 
