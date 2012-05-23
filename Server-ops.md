@@ -25,3 +25,13 @@ Konfiguration der virtuellen Maschine: `~/vagrant/server-testing-aki/Vagrantfile
       server_testing_aki_app_config.vm.network :hostonly, "33.33.13.37"
       server_testing_aki_app_config.vm.share_folder "puppet", "/etc/puppet", "../wingolfsplattform_ops"
     end
+
+Die virtuelle Maschine starten und einloggen:
+
+    $ vagrant up
+    $ vagrant ssh
+
+Arch-Anpassungen:
+* Neue Daemons für `/etc/rc.conf`: `dhcpd`
+
+Danach die virtuelle Maschine neu starten: `$ vagrant reload`
