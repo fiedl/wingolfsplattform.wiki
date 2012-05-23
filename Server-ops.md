@@ -30,3 +30,7 @@ Die virtuelle Maschine starten und einloggen:
     $ vagrant up
     $ vagrant ssh
 
+Benutzer für Puppet schaffen:
+
+    # useradd --comment "Puppet" --no-create-home --system --shell /bin/false puppet
+
