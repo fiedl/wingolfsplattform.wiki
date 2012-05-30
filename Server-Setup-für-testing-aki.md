@@ -109,15 +109,9 @@ http://ruby.deiszner.de:3000/users/
 
 HTTP-Benutzer: `aki`, Passwort: `deleted-string`
 
-## Performance-Verbesserung mit Mongrel
+## Performance-Verbesserung mit Apache und Passenger
 
-    $ gem install mongrel --pre
-
-Im Moment ist mit `ruby 1.9.3p194` die Installation der Vorab-Version von `mongrel` (`--pre`) erforderlich, da die Installation sonst fehlschlägt.
-
-Aufruf des Servers:
-
-    $ mongrel_rails start
+Konfiguration entsprechend: Burns, Copeland: Deploying Rails. Automate, Deploy, Scale, Maintain, and Sleep at Night. 2012; S. 33 ff. 
 
 Aufruf der Test-Seite:
 
