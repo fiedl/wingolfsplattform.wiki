@@ -8,9 +8,9 @@
 ### Entwicklungs-Box
 
     $ time for i in $(seq 1 5000); do touch /tmp/test; done
-    real    0m16.103s                                                                                                                     
-    user    0m0.867s                                                                                                                      
-    sys     0m2.623s    
+    real    0m16.103s
+    user    0m0.867s
+    sys     0m2.623s
 
 ### Test-Server ruby.deiszner.de
 
@@ -19,3 +19,10 @@
     user    1m17.712s
     sys     1m14.095s
     
+### Hetzner-Server wingolfsbund.de
+
+
+    $ time for i in $(seq 1 5000); do touch /tmp/test; done
+    real    0m3.985s
+    user    0m0.176s
+    sys     0m0.496s  
