@@ -1,20 +1,21 @@
 1. Die aktuelle stabile Entwicklungsversion lebt im Branch `origin/development`. 
 1. Wenn man ein neues Subprojekt beginnt, wird von diesem Branch abgezweigt. Jedes Subprojekt lebt in einem Topic-Branch.
 ```bash
-$ git checkout -b deine_initialen/dein_topic origin/development
-$ git checkout -b jr/fix_authentification origin/development     # Beispiel
+$ git pull origin development
+$ git checkout -b deine_initialen/dein_topic development
 ```
+Ein Beispiel für `deine_initialen/dein_topic` wäre `jr/fix_authentication`.
 1. Wenn dieses Topic fertig ist, holt sich der Topic-Entwickler die aktuelle Version des `next`-Branches und merget lokal in diesen Branch. Wenn alles läuft, wird `next` gepusht. 
 ```bash
-$ git fetch origin/next
+$ git fetch origin next
 $ git checkout next
 $ git merge deine_initialen/dein_topic
 $ git push origin next
 ```
 1. Nun prüfen die anderen, ob bei ihnen der `next`-Branch auch läuft. Wenn ja, merget der Maintainer (Fiedl) `next` nach `development` (fast-forward), womit `development` wieder auf dem aktuellen stabilen Stand ist. (-> 1.)
 ```bash
-$ git pull origin/development
-$ git pull origin/next
+$ git pull origin development
+$ git pull origin next
 $ git checkout development
 $ git merge next
 $ git push origin development
