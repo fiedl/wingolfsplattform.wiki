@@ -12,6 +12,7 @@ $ git checkout next
 $ git merge deine_initialen/dein_topic
 $ git push origin next
 ```
+1. Nachricht an die übrigen Entwickler und den Maintainer (Fiedl), damit getestet und nach `development` gemerget werden kann.
 1. Nun prüfen die anderen, ob bei ihnen der `next`-Branch auch läuft. Wenn ja, merget der Maintainer (Fiedl) `next` nach `development` (fast-forward), womit `development` wieder auf dem aktuellen stabilen Stand ist. (-> 1.)
 ```bash
 $ git pull origin development
