@@ -7,7 +7,7 @@ $ git checkout -b deine_initialen/dein_topic development
 Ein Beispiel für `deine_initialen/dein_topic` wäre `jr/fix_authentication`.
 1. Wenn dieses Topic fertig ist, holt sich der Topic-Entwickler die aktuelle Version des `next`-Branches und merget lokal in diesen Branch. Wenn alles läuft, wird `next` gepusht. 
 ```bash
-$ git fetch origin next
+$ git pull
 $ git checkout next
 $ git merge deine_initialen/dein_topic
 $ git push origin next
