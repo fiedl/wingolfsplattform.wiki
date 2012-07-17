@@ -9,3 +9,4 @@ see this trello card: https://trello.com/c/7yAM0Njc
   => We need a "full engine", `rails plugin new forum --full`
 * https://github.com/radar/guides/blob/master/gem-development.md
 * https://gist.github.com/e139fa787aa882c0aa9c
+* http://edgeguides.rubyonrails.org/engines.html
