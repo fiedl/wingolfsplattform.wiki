@@ -84,11 +84,29 @@ $ git push heroku
 $ heroku run rake db:migrate  # if database needed
 ```
 
-
 ## Test the Gem Locally
 * add it to the `Gemfile` of some test app:
 ```
 gem 'gem_name', path: 'path/to/gem'
+```
+
+## Push the Gem to Github
+* add files to local repository if not done, yet.
+```
+$ cd gem_name
+$ git add .
+$ git commit -m "initial commit."
+```
+* Create repository "gem_name" on http://github.com
+* Push it:
+```
+$ git remote add origin git@github.com:your_git_user_name/gem_name.git
+$ git push -u origin master
+```
+* in the `Gemfile`:
+```
+gem 'gem_name', git: 'git://github.com/your_git_user_name/gem_name.git'
+```
 
 ## Literature
 * See, for example, Railscasts #301
