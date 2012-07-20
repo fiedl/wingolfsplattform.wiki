@@ -126,7 +126,7 @@ $ rake release
 
 ### Trouble Shooting
 * add `rake` as an development dependency
-* only test in ruby 1.9: Add file `travis.yml`:
+* only test in ruby 1.9: Add file `.travis.yml`:
 ```yaml
 rvm:
   - 1.9.3
