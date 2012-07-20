@@ -71,8 +71,9 @@ RSpec.configure do |config|
   Capybara.javascript_driver = :webkit
 end
 ```
+
 ### Publish the Test App at Heroku
-```
+```bash
 $ cd test_app
 $ git init
 $ git add .
