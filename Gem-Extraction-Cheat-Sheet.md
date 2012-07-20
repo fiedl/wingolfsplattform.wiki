@@ -120,8 +120,21 @@ $ rake release
 * bump version number in `lib/gem_name/version.rb`
 
 ## Continuous Integration With Travis-CI
-http://travis-ci.org
+* sign in on http://travis-ci.org
+* go to 'Profile' and turn on the switch of the corresponding github repository
+* get image-url from the status page of the current build
 
+### Trouble Shooting
+* add `rake` as an development dependency
+* only test in ruby 1.9: Add file `travis.yml`:
+```yaml
+rvm:
+  - 1.9.3
+```
+
+## Code Documentation 
+* just add the github repository on http://rubydoc.info
+* link to that from the README
 
 
 ## Literature
