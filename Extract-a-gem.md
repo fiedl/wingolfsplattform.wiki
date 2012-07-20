@@ -20,6 +20,9 @@ require 'gem_name'
 ## Transfer code
 * Copy the specs into the gem
 * Copy the code into the gem
+* ActiveRecord integration: see: 
+    * https://github.com/fiedl/acts_as_paranoid_dag/tree/master/spec
+    * https://github.com/fiedl/acts_as_paranoid_dag/blob/master/acts_as_paranoid_dag.gemspec
 
 ## Model Additions
 * `module GemName::ModelAdditions`
@@ -51,10 +54,11 @@ end
 ```ruby
 require "spec_name/railtie" if defined? Rails
 ```
-* ActiveRecord integration: see: 
-    * https://github.com/fiedl/acts_as_paranoid_dag/tree/master/spec
-    * https://github.com/fiedl/acts_as_paranoid_dag/blob/master/acts_as_paranoid_dag.gemspec
 
+## Test the gem locally
+* add it to the `Gemfile` of some test app:
+```
+gem 'gem_name', path: 'path/to/gem'
 
 ## Literature
 * See, for example, Railscasts #301
