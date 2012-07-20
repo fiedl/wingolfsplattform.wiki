@@ -108,5 +108,21 @@ $ git push -u origin master
 gem 'gem_name', git: 'git://github.com/your_git_user_name/gem_name.git'
 ```
 
+## Publish Gem
+* Version number in `lib/gem_name/version.rb`
+* Changelog
+* Commit changes: e.g. with message: `release v0.0.1` 
+* Push it to http://rubygems.org:
+```
+$ rake release
+```
+* now remove `git` option from `Gemfile`
+* bump version number in `lib/gem_name/version.rb`
+
+## Continuous Integration With Travis-CI
+http://travis-ci.org
+
+
+
 ## Literature
 * See, for example, Railscasts #301
