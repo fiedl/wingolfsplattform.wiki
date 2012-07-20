@@ -55,7 +55,36 @@ end
 require "spec_name/railtie" if defined? Rails
 ```
 
-## Test the gem locally
+## Adding a Test App
+* add the test app to a `test_app` folder: 
+```
+~/rails/gem_name$ bundle exec rails new test_app
+```
+* require the test_app's environment in the specs, e.g. in the `spec/spec_helper.rb`
+```ruby
+require File.expand_path('../../test_app/config/environment', __FILE__)
+```
+* configure javascript engine in `spec/spec_helper.rb`
+```ruby
+RSpec.configure do |config|
+  # ...
+  Capybara.javascript_driver = :webkit
+end
+```
+### Publish the Test App at Heroku
+```
+$ cd test_app
+$ git init
+$ git add .
+$ git commit -m "initial commit"
+$ heroku create --stack cedar
+$ heroku rename gem-name-test-app
+$ git push heroku 
+$ heroku run rake db:migrate  # if database needed
+```
+
+
+## Test the Gem Locally
 * add it to the `Gemfile` of some test app:
 ```
 gem 'gem_name', path: 'path/to/gem'
