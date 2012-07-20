@@ -1,4 +1,3 @@
-
 ## Setup the Gem
 
 1. `bundle gem gem_name`
@@ -124,6 +123,15 @@ $ rake release
 * sign in on http://travis-ci.org
 * go to 'Profile' and turn on the switch of the corresponding github repository
 * get image-url from the status page of the current build
+
+### Modify Travis for Use With JavaScript and Database
+```yaml
+# .travis.yml
+env: "RAILS_ENV=test DISPLAY=:99.0"
+before_script:
+  - "sh -c 'cd test_app && bundle && bundle exec rake db:drop db:migrate'"
+  - "sh -e /etc/init.d/xvfb start"
+```
 
 ### Trouble Shooting
 * add `rake` as an development dependency
