@@ -1,3 +1,5 @@
+'[[_TOC_]]
+
 ## Setup the Gem
 
 1. `bundle gem gem_name`
