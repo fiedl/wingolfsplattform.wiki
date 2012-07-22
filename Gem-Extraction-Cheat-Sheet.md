@@ -93,6 +93,13 @@ end
 ```
 
 ### Publish the Test App at Heroku
+* Add `pg` to the Gemfile:
+```ruby
+gem 'sqlite3', group: :development
+gem 'pg', group: :production
+```
+
+* Upload to heroku
 ```bash
 $ cd test_app
 $ git init
