@@ -100,7 +100,7 @@ $ git add .
 $ git commit -m "initial commit"
 $ heroku create --stack cedar
 $ heroku rename gem-name-test-app
-$ git push heroku 
+$ git push heroku master
 $ heroku run rake db:migrate  # if database needed
 ```
 
