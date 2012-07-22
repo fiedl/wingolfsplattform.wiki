@@ -78,7 +78,7 @@ require "spec_name/railtie" if defined? Rails
 ## Adding a Test App
 * add the test app to a `test_app` folder: 
 ```
-~/rails/gem_name$ bundle exec rails new test_app
+~/rails/gem_name$ rails new test_app
 ```
 * require the test_app's environment in the specs, e.g. in the `spec/spec_helper.rb`
 ```ruby
