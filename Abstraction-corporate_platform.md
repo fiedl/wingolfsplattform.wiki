@@ -11,3 +11,4 @@ see this trello card: https://trello.com/c/7yAM0Njc
 * https://gist.github.com/e139fa787aa882c0aa9c
 * http://edgeguides.rubyonrails.org/engines.html
 * convert a mountable engine to a full engine: http://stackoverflow.com/questions/7588870/engine-routes-in-application-controller#answer-7622755
+* extremely helpful resource on (semi) isolated engines: http://bibwild.wordpress.com/2012/05/10/the-semi-isolated-rails-engine/
