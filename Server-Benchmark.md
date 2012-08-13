@@ -21,8 +21,15 @@
     
 ### Hetzner-Server wingolfsbund.de
 
-
     $ time for i in $(seq 1 5000); do touch /tmp/test; done
     real    0m3.985s
     user    0m0.176s
     sys     0m0.496s  
+
+### Heroku wingolf.herokuapp.com 
+
+    $ heroku run 'time for i in $(seq 1 5000); do touch /tmp/test; done'                    
+    real    0m12.957s                                                                                                                     
+    user    0m44.940s                                                                                                                     
+    sys     0m7.140s                                                                                                                      
+                   
