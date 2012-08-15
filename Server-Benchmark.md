@@ -42,3 +42,9 @@
                                                                                                          
     $ uname -a
     Linux icpu986 2.6.28.8-20120119a-iscsi-ntacker-3ware-amd-sec8-ram64-grsec #1 SMP Thu Jan 19 13:50:33 CET 2012 i686 GNU/Linux               
+    
+    $ ruby --version
+    ruby 1.8.7 (2010-08-16 patchlevel 302) [i486-linux]
+    
+    $ pwgen 
+    -bash: pwgen: command not found
