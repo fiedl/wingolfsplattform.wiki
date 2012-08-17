@@ -6,3 +6,6 @@ Dies beschreibt die Stages der Plattform, d.h. die verschiedenen Versionen, die 
 1. **development**: Die aktuell stabile Entwicklungsversion. 
 1. **next**: In diesen Branch werden neue Feature-Branches zusammengeführt und getestet. Wenn sie stabil sind, werden sie sofort nach *development* gemerget.
 1. **feature_branch**: Einzelne Features, die noch in der Entwicklung sind. Meist existieren mehrere Feature-Branches parallel.
+
+Den aktuellen Stand kann man sich gut in der Netzwerk-Ansicht vor Augen führen:
+https://github.com/fiedl/wingolfsplattform/network
