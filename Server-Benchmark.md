@@ -21,6 +21,8 @@
     
 ### Hetzner-Server wingolfsbund.de
 
+Hetzner MQ7: Intel® Core™ i7-920 Quad-Core, 8 GB DDR3
+
     $ time for i in $(seq 1 5000); do touch /tmp/test; done
     real    0m3.985s
     user    0m0.176s
