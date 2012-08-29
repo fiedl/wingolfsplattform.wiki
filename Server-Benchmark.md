@@ -50,3 +50,11 @@ Hetzner MQ7: Intel® Core™ i7-920 Quad-Core, 8 GB DDR3
     
     $ pwgen 
     -bash: pwgen: command not found
+
+### Neuer 1&1-Server, 8 Cores 
+
+    $ time for i in $(seq 1 5000); do touch /tmp/test; done
+    real    0m14.297s
+    user    0m0.504s
+    sys     0m3.116s
+
