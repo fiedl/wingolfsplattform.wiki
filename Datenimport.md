@@ -1,4 +1,3 @@
-
 ## Datenquelle
 
 In das neue System sollen die Daten der bisherigen Plattform der Firma **Netenviron** übertragen werden. Hierfür wurde im Januar 2012 ein entsprechendes Format vereinbart. Ein entsprechender Test-Export liegt Fiedlschuster vor. Sobald die tatsächliche Datenmigration erfolgen kann, wird ein aktualisierter, aber formatgleicher Export von Netenviron vorgenommen. Dies wird vermutlich etwa 400 EUR kosten. Ansprechpartner seitens Netenviron ist Frau Petrichenko.
