@@ -1,3 +1,8 @@
+Die vorliegende Anleitung führt durch die Installation der Entwicklungsumgebung bis zur Ausführung der automatisierten Tests der [Wingolfsplattform](https://github.com/fiedl/wingolfsplattform).
+
+Aufgrund ihrer aktuellen Popularität geht diese Anleitung exemplarisch von einer frischen Installation der Linux-Distribution [Ubuntu](http://www.ubuntu.com/) aus. 
+
+
 ## Schritt 1: Einführende Literatur
 
 Hier eine kurze Auswahl einführender Literatur zur Versionsverwaltungs-Software [git](http://git-scm.com/) und zum [Ruby-on-Rails-Framework](http://rubyonrails.org/), die helfen soll, sich überblicksartig mit diesen Werkzeugen vertraut zu machen.
@@ -13,11 +18,12 @@ Hier eine kurze Auswahl einführender Literatur zur Versionsverwaltungs-Software
 - http://ruby.railstutorial.org/ruby-on-rails-tutorial-book
 - http://guides.rubyonrails.org/getting_started.html
 
+
 ## Schritt 2: Versionskontrolle mit Git
 
 ### git installieren
 
-Unter Debian/Ubuntu wird `git` wie folgt installiert.
+Unter Ubuntu wird [git](http://git-scm.com/) wie folgt installiert.
 
 ```bash
 # bash 
@@ -79,28 +85,24 @@ git clone git@github.com:fiedl/wingolfsplattform.git
 
 Damit wird das Repository in das lokale Verzeichnis `~/rails/wingolfsplattform` kopiert.
 
+
 ## Schritt 3: Hilfspakete installieren
 
 Um die Applikation lokal auszuführen, wird eine Reihe von Hilfspaketen benötigt:
 
 ```
-libxml2 libxslt-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail
-```
-
-Falls lokal eine MySQL-Datenbank verwendet werden soll (empfohlen), werden desweiteren die folgenden Pakete benötigt:
-
-```
-mysql-server-5.5 libmysql++-dev libmysqlclient-dev
+libruby1.9.1 libssl-dev libxml2 libxslt-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail
 ```
 
 Unter Ubuntu beispielsweise können diese mit `apt-get install` installiert werden.
 
 ```bash
 # bash
-apt-get install libxml2 libxslt-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail mysql-server-5.5 libmysql++-dev libmysqlclient-dev
+sudo apt-get -y install libruby1.9.1 libssl-dev libxml2 libxslt-dev libicu-dev imagemagick libmagick-dev pwgen sendmail
 ```
 
 **Trouble Shooting:** Es muss sichergestellt werden, dass `/usr/sbin/sendmail` auf der Entwicklungsmaschine installiert ist. Der Mailer erzeugt keine Fehlermeldung. Wenn man aber keine E-Mails von der Entwicklungsmaschine erhält, findet sich vielleicht etwas im Log: `/var/log/mail.err`.
+
 
 ## Schritt 4: Ruby mit rbenv
 
@@ -110,13 +112,46 @@ Wir empfehlen die Verwendung von [rbenv](https://github.com/sstephenson/rbenv), 
 
 1. Optional: Gegebenenfalles Ruby über die systemeigene Paketverwaltung deinstallieren.
 1. Optional: Gegebenenfalles [rvm entfernen](http://stackoverflow.com/questions/3558656/how-to-remove-rvm-ruby-version-manager-from-my-system).
-1. **[rbenv installieren](https://github.com/sstephenson/rbenv/#installation). Hierbei aber darauf achten, dass die Initialisierung in `~/.bashrc` erfolgt, nicht in `.profile`, sofern die Systemarchitektur das so vorsieht (z.B. bei Ubuntu).**
-1. Optional: Globale Ruby-Version setzen. Die zu verwendende Ruby-Version wird projektbezogen durch die Datei `.ruby-version` im Repository festgelegt. Sollte man jedoch auch an anderen Ruby-Programmen arbeiten, empfiehlt sich das Setzen einer globalen Version: `$ rbenv global 2.0.0-p0`.
-1. **Die virtuellen Ruby-Binaries der Pfad-Variable hinzufügen: `$ echo 'export PATH="$HOME/.rbenv/shims:$PATH"' >> ~/.profile`**
-1. **Die Shell reinitialisieren: `$ exec $SHELL -l`**
-1. Überprüfen, ob alles funktioniert. Das folgende Kommando sollte die aktuelle Ruby-Version anzeigen: `$ ruby --version`
+1. **rbenv installieren:** 
+```bash
+# bash
+git clone git://github.com/sstephenson/rbenv.git ~/.rbenv
+echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.profile
+echo 'eval "$(rbenv init -)"' >> ~/.profile
+exec $SHELL -l
+git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+```
+1. **Ruby-Version installieren:**
+```bash
+# bash
+rbenv install 2.0.0-p0  # im Allgemeinen
+rbenv install 2.0.0-p0 CONFIGURE_OPTS="--with-readline-dir=/usr/include/readline"  # Ubuntu 12.04 LTS
+rbenv rehash
+```
+1. Optional: Globale Ruby-Version setzen. Die zu verwendende Ruby-Version wird projektbezogen durch die Datei `.ruby-version` im Repository festgelegt. Sollte man jedoch auch an anderen Ruby-Programmen arbeiten, empfiehlt sich das Setzen einer globalen Version: 
+```bash
+# bash
+rbenv global 2.0.0-p0
+```
+1. **Die virtuellen Ruby-Binaries der Pfad-Variable hinzufügen:** 
+```bash
+# bash
+echo 'export PATH="$HOME/.rbenv/shims:$PATH"' >> ~/.profile
+```
+1. **Die Shell reinitialisieren:** 
+```bash
+# bash
+exec $SHELL -l
+```
+1. Überprüfen, ob alles funktioniert. Das folgende Kommando sollte die aktuelle Ruby-Version anzeigen: 
+```bash
+# bash
+ruby --version`
+```
+
+**Weitere Informationen:** [https://github.com/sstephenson/rbenv/#installation](https://github.com/sstephenson/rbenv/#installation)
  
-### Installation der aktuellen Ruby-Version
+### Installation einer Ruby-Version
  
 Aktuell verwenden wir jeweils die Ruby-Version, die in der Datei [.ruby-version](https://github.com/fiedl/wingolfsplattform/blob/master/.ruby-version) angegeben ist. 
 
@@ -127,29 +162,88 @@ Eine Ruby-Version lässt sich mit rbenv wie folgt installieren.
 rbenv install 2.0.0-p0  # im Allgemeinen
 rbenv install 2.0.0-p0 CONFIGURE_OPTS="--with-readline-dir=/usr/include/readline"  # Ubuntu 12.04 LTS
 rbenv rehash
+exec $SHELL -l
 ```
  
 Möglicherweise wird danach eine neue Installation des Gem Bundlers erforderlich: `$ gem install bundle && rbenv rehash`
  
-* Danach die Shell neustarten (`$ bash -l`) und die Gems installieren: `$ bundle install`.
-* Das Systempaket `libruby1.9.1` oder neuer installieren.
+* Danach die Gems installieren: `$ bundle install`.
  
 * `gem install rb-readline`, damit `guard` funktioniert (für die korrekte Ruby-Version).  (TODO: Ist dies noch nötig?)
 
 
+### Gem Bundler installieren
 
-## Projekt klonen
+Ruby bringt eine eigene Paketverwaltung mit, mit dessen Hilfe schnell die Ruby-Pakete installiert werden können, die für ein Projekt notwendig sind. Die nötigen Pakete sind in der Datei [Gemfile](https://github.com/fiedl/wingolfsplattform/blob/master/Gemfile) spezifiziert und können mit dem [gem bundler](http://gembundler.com/) installiert werden. Der Bundler muss hierzu vorher wie folgt installiert werden:
 
 ```bash
-cd ~/rails
-git clone git@github.com:fiedl/wingolfsplattform.git
+# bash
+cd ~/rails/wingolfsplattform
+gem install bundle
+rbenv rehash
+```
+
+### Ruby-Pakete für die Wingolfsplattform installieren
+
+Nachdem der Bundler installiert ist, können die jeweils aktuellen Pakete für die Wingolfsplattform wie folgt installiert werden:
+
+```bash
+# bash
 cd ~/rails/wingolfsplattform
 bundle install
+```
+
+## Schritt 5: Datenbank und Konfiguration
+
+Um die Applikation nur kurz lokal auszurpobieren, genügt eine [sqlite](http://www.sqlite.org/)-Datenbank. Für ausgiebigere Tests und Weiterentwicklung wird die Verwendung einer [MySQL](http://www.mysql.de/)-Datenbank empfohlen.
+
+### Installation von MySQL
+
+```bash
+# bash
+mysql-server-5.5 libmysql++-dev libmysqlclient-dev
+```
+
+### Konfiguration von MySQL
+
+```bash
+# bash
+...
+```
+
+Die in der Konfiguration angegebenen Benutzerdaten für den `root`-Datenbankbenutzer können nun direkt in der Datenbank-Konfiguration der Applikation angegeben werden.
+
+...
+
+Wenn lokal auch andere Anwendungen MySQL verwenden, sollte ein eigener Datenbank-Benutzer für die Wingolfsplattform erstellt werden.
+
+### Entwicklungs-Datenbank erstellen
+
+Zum lokalen Betrieb der Anwendung im Entwicklungs-Modus ("development environment") muss eine entsprechende Datenbank erstellt und mit initialen Daten gespeist werden.
+
+```bash
+# bash
+cd ~/rails/wingolfsplattform
 bundle exec rake db:create db:migrate
 bundle exec rake bootstrap:all
+```
+
+
+## Schritt 6: Tests laufen lassen
+
+```bash
+cd ~/rails/wingolfsplattform
 bundle exec rake db:test:prepare
 bundle exec rake
 ```
 
-## Datenbank und Konfiguration
-## Tests laufen lassen
+Wenn alles gut geht, sollten die Tests nach einigen Minuten mit `0 failures` abschließen.
+
+## Schritt 7: Anwendung im Browser öffnen
+
+```bash
+# bash
+bundle exec rails server
+```
+
+Danach ist die lokale Anwendung im Browser unter der Url [http://localhost:3000](http://localhost:3000) erreichbar.
