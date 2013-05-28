@@ -1,4 +1,7 @@
-## Einführende Literatur
+## Schritt 1: Einführende Literatur
+
+Hier eine kurze Auswahl einführender Literatur zur Versionsverwaltungs-Software [git](http://git-scm.com/) und zum [Ruby-on-Rails-Framework](http://rubyonrails.org/), die helfen soll, sich überblicksartig mit diesen Werkzeugen vertraut zu machen.
+
 ### Git
 - http://try.github.com/
 - http://gitreal.codeschool.com/
@@ -10,9 +13,11 @@
 - http://ruby.railstutorial.org/ruby-on-rails-tutorial-book
 - http://guides.rubyonrails.org/getting_started.html
 
-## Versionskontrolle mit Git
+## Schritt 2: Versionskontrolle mit Git
 
 ### git installieren
+
+Unter Debian/Ubuntu wird `git` wie folgt installiert.
 
 ```bash
 # bash 
@@ -21,17 +26,25 @@ sudo apt-get install git
 
 ### git konfigurieren
 
+Bevor fortgefahren wird, ist es wichtig, dass git korrekt konfiguriert wird. Insbesondere ist es wichtig, die Daten zur eigenen Identifikation anzugeben, damit andere Entwickler sehen können, wer welche Änderungen am Code vorgenommen hat.
+
 ```bash
 # bash
+
+# Identifikation:
 git config --global user.name 'Your Name'
 git config --global user.email 'your.email@example.com'
-git config --global core.editor 'emacs' # or 'vi' or 'nano' or 'gedit' or your favorite editor.
+
+# Empfohlene Befehls-Kürzel:
 git config --global alias.st status
 git config --global alias.ci commit
 git config --global alias.co checkout
 git config --global alias.br branch
 git config --global alias.graph 'log --oneline --decorate --graph'
 git config --global alias.last 'log -1 HEAD'
+
+# Weitere Konfiguration:
+git config --global core.editor 'emacs' # or 'vi' or 'nano' or 'gedit' or your favorite editor.
 git config --global color.branch auto
 git config --global color.diff auto
 git config --global color.interactive auto
@@ -40,7 +53,7 @@ git config --global color.status auto
 
 ### Github-Account
 
-Zur Mitarbeit ist ein [Github-Account erforderlich, der hier angelegt werden kann](https://github.com/signup/free).
+Zum Zugriff auf das Repository auf Github ist ein [Github-Account erforderlich, der hier angelegt werden kann](https://github.com/signup/free).
 
 ### Zugriff per SSH einrichten
 
@@ -66,9 +79,9 @@ git clone git@github.com:fiedl/wingolfsplattform.git
 
 Damit wird das Repository in das lokale Verzeichnis `~/rails/wingolfsplattform` kopiert.
 
-## Hilfspakete
+## Schritt 3: Hilfspakete installieren
 
-Desweiteren werden folgende Pakete benötigt.
+Um die Applikation lokal auszuführen, wird eine Reihe von Hilfspaketen benötigt:
 
 ```
 libxml2 libxslt-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail
@@ -87,32 +100,33 @@ Unter Ubuntu beispielsweise können diese mit `apt-get install` installiert werd
 apt-get install libxml2 libxslt-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail mysql-server-5.5 libmysql++-dev libmysqlclient-dev
 ```
 
-* Es muss sichergestellt werden, dass `/usr/sbin/sendmail` auf der Entwicklungsmaschine installiert ist. Der Mailer erzeugt keine Fehlermeldung. Wenn man aber keine E-Mails von der Entwicklungsmaschine erhält, findet sich vielleicht etwas im Log: `/var/log/mail.err`.
+**Trouble Shooting:** Es muss sichergestellt werden, dass `/usr/sbin/sendmail` auf der Entwicklungsmaschine installiert ist. Der Mailer erzeugt keine Fehlermeldung. Wenn man aber keine E-Mails von der Entwicklungsmaschine erhält, findet sich vielleicht etwas im Log: `/var/log/mail.err`.
 
-## Ruby: rbenv
+## Schritt 4: Ruby mit rbenv
 
 Wir empfehlen die Verwendung von [rbenv](https://github.com/sstephenson/rbenv), einer Software zur Verwaltung verschiedener Ruby-Versionen auf einer Entwicklungsmaschine. Alternativ kann stattdessen beispielsweise [rvm](https://rvm.io/) oder die entsprechende Ruby-Version aus den Paketquellen des Systems verwendet werden.
 
-Zur Installation von rbenv ist wie folgt vorzugehen:
+### Installation von rbenv
 
-1. Gegebenenfalles Ruby über die systemeigene Paketverwaltung deinstallieren.
-1. Gegebenenfalles [rvm entfernen](http://stackoverflow.com/questions/3558656/how-to-remove-rvm-ruby-version-manager-from-my-system).
-1. [rbenv installieren](https://github.com/sstephenson/rbenv/#installation). Hierbei aber darauf achten, dass die Initialisierung in 
-`~/.bashrc` erfolgt, nicht in `.profile`, sofern die Systemarchitektur das so vorsieht (z.B. bei Ubuntu).
-1. Gegebenenfalles globale Ruby-Version setzen. Die Ruby-Version wird lokal durch die Datei `.ruby-version` im Repository festgelegt. Sollte man jedoch auch an anderen Ruby-Programmen arbeiten, empfiehlt sich das Setzen einer globalen Version: `$ rbenv global 1.9.3-
-p327`.
-1. Die virtuellen Ruby-Binaries der Pfad-Variable hinzufügen: `$ echo 'export PATH="$HOME/.rbenv/shims:$PATH"' >> ~/.profile`
-1. Die Shell reinitialisieren: `$ exec $SHELL -l`
+1. Optional: Gegebenenfalles Ruby über die systemeigene Paketverwaltung deinstallieren.
+1. Optional: Gegebenenfalles [rvm entfernen](http://stackoverflow.com/questions/3558656/how-to-remove-rvm-ruby-version-manager-from-my-system).
+1. **[rbenv installieren](https://github.com/sstephenson/rbenv/#installation). Hierbei aber darauf achten, dass die Initialisierung in `~/.bashrc` erfolgt, nicht in `.profile`, sofern die Systemarchitektur das so vorsieht (z.B. bei Ubuntu).**
+1. Optional: Globale Ruby-Version setzen. Die zu verwendende Ruby-Version wird projektbezogen durch die Datei `.ruby-version` im Repository festgelegt. Sollte man jedoch auch an anderen Ruby-Programmen arbeiten, empfiehlt sich das Setzen einer globalen Version: `$ rbenv global 2.0.0-p0`.
+1. **Die virtuellen Ruby-Binaries der Pfad-Variable hinzufügen: `$ echo 'export PATH="$HOME/.rbenv/shims:$PATH"' >> ~/.profile`**
+1. **Die Shell reinitialisieren: `$ exec $SHELL -l`**
 1. Überprüfen, ob alles funktioniert. Das folgende Kommando sollte die aktuelle Ruby-Version anzeigen: `$ ruby --version`
  
-#### Installation der aktuellen Ruby-Version
+### Installation der aktuellen Ruby-Version
  
-Sollte beim Ausführen von Ruby im Projektverzeichnis ein Fehler auftreten, der besagt, dass die benötigte Ruby-Version nicht installiert ist (z.B. `rbenv: version `2.0.0-p0' is not installed`), kann diese Version einfach nachinstalliert werden:
- 
+Aktuell verwenden wir jeweils die Ruby-Version, die in der Datei [.ruby-version](https://github.com/fiedl/wingolfsplattform/blob/master/.ruby-version) angegeben ist. 
+
+Eine Ruby-Version lässt sich mit rbenv wie folgt installieren.
+
 ```bash
-$ rbenv install 2.0.0-p0  # im Allgemeinen
-$ rbenv install 2.0.0-p0 CONFIGURE_OPTS="--with-readline-dir=/usr/include/readline"  # Ubuntu 12.04 LTS
-$ rbenv rehash
+# bash
+rbenv install 2.0.0-p0  # im Allgemeinen
+rbenv install 2.0.0-p0 CONFIGURE_OPTS="--with-readline-dir=/usr/include/readline"  # Ubuntu 12.04 LTS
+rbenv rehash
 ```
  
 Möglicherweise wird danach eine neue Installation des Gem Bundlers erforderlich: `$ gem install bundle && rbenv rehash`
