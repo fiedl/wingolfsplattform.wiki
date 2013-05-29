@@ -331,12 +331,26 @@ cd ~/rails/wingolfsplattform
 bundle exec rails console
 ```
 
-**Trouble Shooting:** Sollte an dieser Stelle ein Fehler bezüglich Readline angezeigt werden 
+```ruby
+# rails console
+user = User.create( first_name: "Your First Name", last_name: "Your Last Name", email: "your.email@example.com", alias: "your.username" )
+user.activate_account
+Group.everyone!.admins! << user
+```
+
+Ein Passwort wird an die angegebene Adresse per E-Mail übermittelt.
+
+#### Trouble Shooting
+
+* Sollte beim Öffnen der Rails-Console ein Fehler bezüglich Readline angezeigt werden 
 ("uninitialized constant IRB::ReadlineInputMethod::Readline (NameError)"), 
 muss die Ruby-Version erneut installiert werden (oben wurde rb-readline via bundler installiert, da dieses Ruby-Paket im Gemfile vorkommt.): `rbenv install 2.0.0-p0 CONFIGURE_OPTS="--with-readline-dir=/usr/include/readline"`.
 
-```rails
+* **Manuelles Setzen des Passwortes**:
+```ruby
 # rails console
-user = User.create( first_name: "Your First Name", last_name: "Your Last Name", email: "your.email@example.com", alias: "your.username" )
-user.create_account
+user = User.first
+account = user.account
+account.password = "my_secret!password"
+account.save
 ```
