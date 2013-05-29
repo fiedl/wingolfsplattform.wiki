@@ -211,14 +211,14 @@ Hierbei sollte ein Passwort für den Datenbank-Root-Benutzer generiert werden (s
 Ein neues Passwort kann hierbei beispielsweise mit `pwgen 20` generiert werden. (Sonderzeichen bereiten unter Umständen Probleme. Daher nicht die `pwgen`-Option `-y` verwenden.)
 Für die restlichen Einstellungen kann jeweils der Standard-Option gefolgt werden.
 
-Als Vorlage für die Datenbank-Konfiguration liegt dem Repository eine Beispiel-Datei bei:
+Als **Vorlage für die Datenbank-Konfiguration** liegt dem Repository eine Beispiel-Datei bei:
 
 ```bash
 # bash
 cp config/database.yml.example config/database.yml
 ```
 
-Die in der MySQL-Konfiguration angegebenen Benutzerdaten für den `root`-Datenbankbenutzer können nun direkt in der Datenbank-Konfiguration der Applikation angegeben werden.
+Die in der MySQL-Konfiguration angegebenen Benutzerdaten für den `root`-Datenbankbenutzer können nun direkt in der **Datenbank-Konfiguration der Applikation** angegeben werden.
 
 ```yaml
 # config/database.yml
@@ -232,9 +232,22 @@ development:
   username: root
   password: YOUR PASSWORD HERE
   host: localhost
+
+test:
+  adapter: mysql2
+  encoding: utf8
+  reconnect: false
+  database: wingolfsplattform_test
+  pool: 5
+  username: root
+  password: YOUR PASSWORD HERE
+  host: localhost
 ```
 
-Wenn lokal auch andere Anwendungen MySQL verwenden, sollte ein [eigener Datenbank-Benutzer für die Wingolfsplattform erstellt werden](http://dev.mysql.com/doc/refman/5.1/de/adding-users.html).
+**Weitere Schritte:**
+
+* Wenn lokal auch andere Anwendungen MySQL verwenden, sollte ein [eigener Datenbank-Benutzer für die Wingolfsplattform erstellt werden](http://dev.mysql.com/doc/refman/5.1/de/adding-users.html).
+* Falls das Root-Passwort zurückgesetzt werden muss, [findet sich hier eine Anleitung](http://www.cyberciti.biz/tips/recover-mysql-root-password.html).
 
 ### Entwicklungs-Datenbank erstellen
 
