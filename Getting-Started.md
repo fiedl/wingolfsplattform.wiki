@@ -208,8 +208,8 @@ mysql_secure_installation
 ```
 
 Hierbei sollte ein Passwort für den Datenbank-Root-Benutzer generiert werden (standardmäßig leer). 
-Ein neues Passwort kann hierbei beispielsweise mit `pwgen -y 20` generiert werden.
-Für die restlichen Einstellungen kann der Standard-Option gefolgt werden.
+Ein neues Passwort kann hierbei beispielsweise mit `pwgen 20` generiert werden. (Sonderzeichen bereiten unter Umständen Probleme. Daher nicht die `pwgen`-Option `-y` verwenden.)
+Für die restlichen Einstellungen kann jeweils der Standard-Option gefolgt werden.
 
 Als Vorlage für die Datenbank-Konfiguration liegt dem Repository eine Beispiel-Datei bei:
 
@@ -255,8 +255,6 @@ cd ~/rails/wingolfsplattform
 bundle exec rake db:test:prepare
 bundle exec rake
 ```
-
-* `gem install rb-readline`, damit `guard` funktioniert (für die korrekte Ruby-Version).  (TODO: Ist dies noch nötig?)
 
 Wenn alles gut geht, sollten die Tests nach einigen Minuten mit `0 failures` abschließen.
 
