@@ -354,3 +354,7 @@ account = user.account
 account.password = "my_secret!password"
 account.save
 ```
+
+* **E-Mail kommt nicht an**: Überprüfen, ob in `/var/log/mail.err` der Fehler `My unqualified host name unknown` gemeldet wird, lässt sich das Problem beheben, indem die `/etc/hosts` korrigiert wird: Es darf nur eine Zeile mit `127.0.0.1` beginnen. Siehe auch: [http://serverfault.com/questions/58363](http://serverfault.com/questions/58363)
+
+
