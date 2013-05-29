@@ -261,9 +261,43 @@ bundle exec rake bootstrap:all
 ```
 
 
-## Schritt 6: Tests laufen lassen
+## Schritt 6: Automatisierte Tests
+
+### PhantomJS installieren
+
+Als Simulator für eine JavaScript-Umgebung wird [PhantomJS](http://phantomjs.org/) verwendet. PhantomJS muss separat installiert werden, da eine aktuellere Version benötigt wird als in den meisten Paketquellen vorhanden.
+
+#### 64bit
 
 ```bash
+# bash
+mkdir /tmp/phantomjs && cd /tmp/phantomjs
+wget http://phantomjs.googlecode.com/files/phantomjs-1.8.1-linux-x86_64.tar.bz2
+tar xf phantomjs-1.8.1-linux-x86_64.tar.bz2
+sudo cp ./phantomjs-*/bin/phantomjs /usr/bin/phantomjs
+rm -r /tmp/phantomjs
+```
+
+#### 32bit
+
+```bash
+# bash
+mkdir /tmp/phantomjs && cd /tmp/phantomjs
+wget http://phantomjs.googlecode.com/files/phantomjs-1.9.0-linux-i686.tar.bz2
+tar xf phantomjs-1.9.0-linux-i686.tar.bz2
+sudo cp ./phantomjs-*/bin/phantomjs /usr/bin/phantomjs
+rm -r /tmp/phantomjs
+```
+
+
+ 
+
+**Weitere Informationen:** [http://phantomjs.org/download.html](http://phantomjs.org/download.html)
+
+### Tests laufen lassen
+
+```bash
+# bash
 cd ~/rails/wingolfsplattform
 bundle exec rake db:test:prepare
 bundle exec rake
