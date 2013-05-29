@@ -91,14 +91,17 @@ Damit wird das Repository in das lokale Verzeichnis `~/rails/wingolfsplattform` 
 Um die Applikation lokal auszuführen, wird eine Reihe von Hilfspaketen benötigt:
 
 ```
-libruby1.9.1 libssl-dev libxml2 libxslt-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail
+libruby1.9.1 libssl-dev g++ libxml2 libxslt-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail
 ```
 
 Unter Ubuntu beispielsweise können diese mit `apt-get install` installiert werden.
 
 ```bash
 # bash
-sudo apt-get -y install libruby1.9.1 libssl-dev libxml2 libxslt-dev libicu-dev imagemagick libmagick-dev pwgen sendmail
+sudo apt-get install aptitude
+sudo aptitude -y install libruby1.9.1 libssl-dev g++ libxml2 libxslt-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail
+sudo aptitude remove graphicsmagick-libmagick-dev-compat
+sudo aptitude install libmagickwand-dev
 ```
 
 **Trouble Shooting:** Es muss sichergestellt werden, dass `/usr/sbin/sendmail` auf der Entwicklungsmaschine installiert ist. Der Mailer erzeugt keine Fehlermeldung. Wenn man aber keine E-Mails von der Entwicklungsmaschine erhält, findet sich vielleicht etwas im Log: `/var/log/mail.err`.
@@ -165,13 +168,6 @@ rbenv rehash
 exec $SHELL -l
 ```
  
-Möglicherweise wird danach eine neue Installation des Gem Bundlers erforderlich: `$ gem install bundle && rbenv rehash`
- 
-* Danach die Gems installieren: `$ bundle install`.
- 
-* `gem install rb-readline`, damit `guard` funktioniert (für die korrekte Ruby-Version).  (TODO: Ist dies noch nötig?)
-
-
 ### Gem Bundler installieren
 
 Ruby bringt eine eigene Paketverwaltung mit, mit dessen Hilfe schnell die Ruby-Pakete installiert werden können, die für ein Projekt notwendig sind. Die nötigen Pakete sind in der Datei [Gemfile](https://github.com/fiedl/wingolfsplattform/blob/master/Gemfile) spezifiziert und können mit dem [gem bundler](http://gembundler.com/) installiert werden. Der Bundler muss hierzu vorher wie folgt installiert werden:
@@ -237,12 +233,16 @@ bundle exec rake db:test:prepare
 bundle exec rake
 ```
 
+* `gem install rb-readline`, damit `guard` funktioniert (für die korrekte Ruby-Version).  (TODO: Ist dies noch nötig?)
+
 Wenn alles gut geht, sollten die Tests nach einigen Minuten mit `0 failures` abschließen.
+
 
 ## Schritt 7: Anwendung im Browser öffnen
 
 ```bash
 # bash
+cd ~/rails/wingolfsplattform
 bundle exec rails server
 ```
 
