@@ -289,9 +289,6 @@ sudo cp ./phantomjs-*/bin/phantomjs /usr/bin/phantomjs
 rm -r /tmp/phantomjs
 ```
 
-
- 
-
 **Weitere Informationen:** [http://phantomjs.org/download.html](http://phantomjs.org/download.html)
 
 ### Tests laufen lassen
@@ -308,10 +305,38 @@ Wenn alles gut geht, sollten die Tests nach einigen Minuten mit `0 failures` abs
 
 ## Schritt 7: Anwendung im Browser öffnen
 
+### Server starten
+
 ```bash
 # bash
 cd ~/rails/wingolfsplattform
 bundle exec rails server
 ```
 
-Danach ist die lokale Anwendung im Browser unter der Url [http://localhost:3000](http://localhost:3000) erreichbar.
+Dieser Server-Prozess muss im Hintergrund weiter laufen. Es bietet sich an, ihn in einem eigenen Terminal-Tab zu starten, um die Debug-Meldungen dort lesen zu können.
+
+### Im Browser öffnen
+
+Nach Start des Servers ist die lokale Anwendung im Browser unter der Url [http://localhost:3000](http://localhost:3000) erreichbar.
+
+Gegebenenfalls ist eine HTTP-Authentifikation von Nöten, die aus Sicherheitsgründen temporär installiert wurde: Benutzer: `aki`, Passwort: `deleted-string`.
+
+### Benutzer erstellen
+
+Um sich im Browser am System anzumelden, muss zunächst ein Benutzer erstellt werden:
+
+```bash
+# bash
+cd ~/rails/wingolfsplattform
+bundle exec rails console
+```
+
+**Trouble Shooting:** Sollte an dieser Stelle ein Fehler bezüglich Readline angezeigt werden 
+("uninitialized constant IRB::ReadlineInputMethod::Readline (NameError)"), 
+muss die Ruby-Version erneut installiert werden (oben wurde rb-readline via bundler installiert, da dieses Ruby-Paket im Gemfile vorkommt.): `rbenv install 2.0.0-p0 CONFIGURE_OPTS="--with-readline-dir=/usr/include/readline"`.
+
+```rails
+# rails console
+user = User.create( first_name: "Your First Name", last_name: "Your Last Name", email: "your.email@example.com", alias: "your.username" )
+user.create_account
+```
