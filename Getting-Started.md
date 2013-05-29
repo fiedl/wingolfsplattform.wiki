@@ -197,21 +197,44 @@ Um die Applikation nur kurz lokal auszurpobieren, genügt eine [sqlite](http://w
 
 ```bash
 # bash
-mysql-server-5.5 libmysql++-dev libmysqlclient-dev
+sudo aptitude -y install mysql-server-5.5 libmysql++-dev libmysqlclient-dev
 ```
 
 ### Konfiguration von MySQL
 
 ```bash
 # bash
-...
+mysql_secure_installation
 ```
 
-Die in der Konfiguration angegebenen Benutzerdaten für den `root`-Datenbankbenutzer können nun direkt in der Datenbank-Konfiguration der Applikation angegeben werden.
+Hierbei sollte ein Passwort für den Datenbank-Root-Benutzer generiert werden (standardmäßig leer). 
+Ein neues Passwort kann hierbei beispielsweise mit `pwgen -y 20` generiert werden.
+Für die restlichen Einstellungen kann der Standard-Option gefolgt werden.
 
-...
+Als Vorlage für die Datenbank-Konfiguration liegt dem Repository eine Beispiel-Datei bei:
 
-Wenn lokal auch andere Anwendungen MySQL verwenden, sollte ein eigener Datenbank-Benutzer für die Wingolfsplattform erstellt werden.
+```bash
+# bash
+cp config/database.yml.example config/database.yml
+```
+
+Die in der MySQL-Konfiguration angegebenen Benutzerdaten für den `root`-Datenbankbenutzer können nun direkt in der Datenbank-Konfiguration der Applikation angegeben werden.
+
+```yaml
+# config/database.yml
+# ...
+development:
+  adapter: mysql2
+  encoding: utf8
+  reconnect: false
+  database: wingolfsplattform_development
+  pool: 5
+  username: root
+  password: YOUR PASSWORD HERE
+  host: localhost
+```
+
+Wenn lokal auch andere Anwendungen MySQL verwenden, sollte ein [eigener Datenbank-Benutzer für die Wingolfsplattform erstellt werden](http://dev.mysql.com/doc/refman/5.1/de/adding-users.html).
 
 ### Entwicklungs-Datenbank erstellen
 
