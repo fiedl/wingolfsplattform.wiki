@@ -94,6 +94,7 @@ Um die Applikation lokal auszuführen, wird eine Reihe von Hilfspaketen benötig
 libruby1.9.1 libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail
 ```
 
+### Ubuntu
 Unter Ubuntu beispielsweise können diese mit `apt-get install` installiert werden.
 
 ```bash
@@ -103,6 +104,10 @@ sudo aptitude -y install libruby1.9.1 libssl-dev g++ libxml2 libxslt-dev libread
 sudo aptitude remove graphicsmagick-libmagick-dev-compat
 sudo aptitude install libmagickwand-dev
 ```
+
+### Andere Systeme
+* [Tipps für Gentoo](https://github.com/fiedl/wingolfsplattform/wiki/Tipps-für-Gentoo)
+
 
 **Trouble Shooting:** Es muss sichergestellt werden, dass `/usr/sbin/sendmail` auf der Entwicklungsmaschine installiert ist. Der Mailer erzeugt keine Fehlermeldung. Wenn man aber keine E-Mails von der Entwicklungsmaschine erhält, findet sich vielleicht etwas im Log: `/var/log/mail.err`.
 
@@ -368,4 +373,3 @@ account.save
 ### Abkürzung für `bundle exec`
 
 ### Pfad-Kürzel
-
