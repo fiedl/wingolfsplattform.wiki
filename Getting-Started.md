@@ -368,8 +368,37 @@ account.save
 
 ## Schritt 8: Kleine Helferlein
 
-### `git`-Branch in ...
+### `git`-Branch in Shell
+
+Bei der Arbeit in der Shell ist es hilfreich, den aktuellen Git-Branch anzeigen zu lassen. Beispielsweise: 
+
+```bash
+# ~/.bashrc
+# ...
+PS1='\n\u@\h:\w$(__git_ps1 " (%s)")\$ '
+```
 
 ### Abkürzung für `bundle exec`
 
+Um stets sicherzustellen, dass die gems in der für das Projekt richtigen Version verwendet werden, wird jeder Aufruf von Ruby-Skripten mit `bundle exec` gepräfixt, z.B. `bundle exec rails server`, `bundle exec rails console` oder `bundle exec guard`. Um Schreibaufwand zu sparen, ohne aber Bin-Stubs installieren zu müssen, empfiehlt sich ein entsprechender Kurzbefehl-Alias:
+
+```bash
+# ~/.bashrc
+# ...
+alias be='bundle exec'
+alias bi='bundle install'
+alias bu='bundle update'
+```
+
 ### Pfad-Kürzel
+
+Es empfiehlt sich Kurzbefehle für häufig verwendete Pfade anzulegen, um beispielsweise mit dem Kurzbefehl `cdw` ins Verzeichnis `~/rails/wingolfsplattform` zu wechseln.
+
+```bash
+# ~/.bashrc
+# ...
+alias cdw='cd /home/fiedl/rails/wingolfsplattform'
+alias cdy='cd /home/fiedl/rails/wingolfsplattform/vendor/engines/your_platform'
+alias cda='cd /home/fiedl/rails/wingolfsplattform/vendor/engines/your_platform/app/assets/javascripts/'
+```
+
