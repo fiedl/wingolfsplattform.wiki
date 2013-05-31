@@ -91,7 +91,7 @@ Damit wird das Repository in das lokale Verzeichnis `~/rails/wingolfsplattform` 
 Um die Applikation lokal auszuführen, wird eine Reihe von Hilfspaketen benötigt:
 
 ```
-libruby1.9.1 libssl-dev g++ libxml2 libxslt-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail
+libruby1.9.1 libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail
 ```
 
 Unter Ubuntu beispielsweise können diese mit `apt-get install` installiert werden.
@@ -99,7 +99,7 @@ Unter Ubuntu beispielsweise können diese mit `apt-get install` installiert werd
 ```bash
 # bash
 sudo apt-get install aptitude
-sudo aptitude -y install libruby1.9.1 libssl-dev g++ libxml2 libxslt-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail
+sudo aptitude -y install libruby1.9.1 libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail
 sudo aptitude remove graphicsmagick-libmagick-dev-compat
 sudo aptitude install libmagickwand-dev
 ```
@@ -127,8 +127,7 @@ git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-bu
 1. **Ruby-Version installieren:**
 ```bash
 # bash
-rbenv install 2.0.0-p0  # im Allgemeinen
-rbenv install 2.0.0-p0 CONFIGURE_OPTS="--with-readline-dir=/usr/include/readline"  # Ubuntu 12.04 LTS
+rbenv install 2.0.0-p0
 rbenv rehash
 ```
 1. Optional: Globale Ruby-Version setzen. Die zu verwendende Ruby-Version wird projektbezogen durch die Datei `.ruby-version` im Repository festgelegt. Sollte man jedoch auch an anderen Ruby-Programmen arbeiten, empfiehlt sich das Setzen einer globalen Version: 
@@ -162,8 +161,7 @@ Eine Ruby-Version lässt sich mit rbenv wie folgt installieren.
 
 ```bash
 # bash
-rbenv install 2.0.0-p0  # im Allgemeinen
-rbenv install 2.0.0-p0 CONFIGURE_OPTS="--with-readline-dir=/usr/include/readline"  # Ubuntu 12.04 LTS
+rbenv install 2.0.0-p0
 rbenv rehash
 exec $SHELL -l
 ```
@@ -256,8 +254,13 @@ Zum lokalen Betrieb der Anwendung im Entwicklungs-Modus ("development environmen
 ```bash
 # bash
 cd ~/rails/wingolfsplattform
+
+# create database
 bundle exec rake db:create db:migrate
+
+# fill in initial data
 bundle exec rake bootstrap:all
+bundle exec rake wingolf_groups:all wingolf_standard_workflows:all  # this may take some time
 ```
 
 
@@ -357,4 +360,12 @@ account.save
 
 * **E-Mail kommt nicht an**: Überprüfen, ob in `/var/log/mail.err` der Fehler `My unqualified host name unknown` gemeldet wird, lässt sich das Problem beheben, indem die `/etc/hosts` korrigiert wird: Es darf nur eine Zeile mit `127.0.0.1` beginnen. Siehe auch: [http://serverfault.com/questions/58363](http://serverfault.com/questions/58363)
 
+
+## Schritt 8: Kleine Helferlein
+
+### `git`-Branch in ...
+
+### Abkürzung für `bundle exec`
+
+### Pfad-Kürzel
 
