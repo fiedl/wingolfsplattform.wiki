@@ -45,11 +45,11 @@ media-gfx/imagemagick X bzip2 cxx jpeg lcms openmp pango png svg tiff truetype x
 Einen entsprechenden Bugreport werde ich noch aufsetzen.
 
 ### 2.3. `gem install bundle` schlägt mit Fehlermeldung `... no such file to load — auto_gem ...` fehl
-Sollte euch das passieren ist das kein Weltuntergang. Einfach
+Einfach einen alias anlegen mit (so oder so ähnlich)
 ```
-export RUBYOPT=''
+alias wp="cd /path/to/wingolfsplattform && export RUBYOPT=''"
 ```
-auf der Kommandozeile eingeben und nochmal versuchen. Das hat das Problem bei mir behoben.
+in eure Shell-RC eintragen und neu laden. Das hat das Problem bei mir behoben.
 
 ### 2.4. MySQL-Datenbanken noch nicht initialisiert
 Da Gentoo die MySQL-Datenbank noch nicht initialisiert nach der Installation muss das von Hand gemacht werden.
