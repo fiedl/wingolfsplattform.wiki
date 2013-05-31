@@ -124,8 +124,8 @@ Wir empfehlen die Verwendung von [rbenv](https://github.com/sstephenson/rbenv), 
 ```bash
 # bash
 git clone git://github.com/sstephenson/rbenv.git ~/.rbenv
-echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.profile
-echo 'eval "$(rbenv init -)"' >> ~/.profile
+echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc # oder .zshrc{,.local} oder ...
+echo 'eval "$(rbenv init -)"' >> ~/.bashrc # oder .zshrc{,.local} oder ...
 exec $SHELL -l
 git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
 ```
@@ -143,7 +143,7 @@ rbenv global 2.0.0-p0
 1. **Die virtuellen Ruby-Binaries der Pfad-Variable hinzufügen:** 
 ```bash
 # bash
-echo 'export PATH="$HOME/.rbenv/shims:$PATH"' >> ~/.profile
+echo 'export PATH="$HOME/.rbenv/shims:$PATH"' >> ~/.bashrc # oder .zshrc{,.local}
 ```
 1. **Die Shell reinitialisieren:** 
 ```bash
