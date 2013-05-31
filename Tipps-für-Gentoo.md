@@ -1,11 +1,10 @@
-# 0. Vorwort
 Das hier ist erst einmal ein halbwegs geordneter Braindump.
 ## 0.1. Eigenheiten von Gentoo
 Dieser Punkt ist für alle, die keine oder nur sehr wenig Erfahrung mit Gentoo haben, gedacht.
 Gentoo ist in vielerlei Hinsicht etwas eigen. Man muss alles selbst kompilieren, bekommt dafür aber ein System, das zu einem passt. Daher gibt es für Gentoo auch keine $NAME-dev Pakete so wie unter Ubuntu oder Debian.
 
 ## 0.2. USE-Flags und andere Gemeinheiten
-Bei den zu installierenden (Hilfs-)Paketen ist es erst einmal am besten, wenn ihr die USE-Flags einfach so lasst, wie sie sind. Damit fahrt ihr anfangs recht gut. Sollte man für ein Paket bestimmte USE-Flags brauchen erwähne ich das unten bei "Benötigte Pakete".
+Bei den zu installierenden (Hilfs-)Paketen ist es erst einmal am besten, wenn ihr die USE-Flags einfach so lasst, wie sie sind. Damit fahrt ihr anfangs recht gut. Sollte man für ein Paket bestimmte USE-Flags brauchen erwähne ich das unten bei "Troubleshooting".
 
 ## 0.3 Welche Schritte des [Getting-Started-Guides](https://github.com/fiedl/wingolfsplattform/wiki/Getting-Started) brauche ich überhaupt?
 
