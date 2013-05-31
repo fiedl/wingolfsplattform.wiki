@@ -27,7 +27,7 @@ Unter Ubuntu wird [git](http://git-scm.com/) wie folgt installiert.
 
 ```bash
 # bash 
-sudo apt-get install git
+sudo apt-get install git git-completion
 ```
 
 ### git konfigurieren
