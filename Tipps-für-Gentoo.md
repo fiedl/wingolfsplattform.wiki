@@ -20,7 +20,7 @@ media-gfx/imagemagick X bzip2 cxx jpeg lcms openmp pango png svg tiff truetype x
 ```
 
 ### 2.3. `gem install bundle` schlägt mit Fehlermeldung `... no such file to load — auto_gem ...` fehl
-Um diesen Fehler zu beheben legt man sich in seiner Shell-RC folgenden alias an:
+Um diesen Fehler zu beheben, legt man sich in seiner Shell-RC folgenden alias an:
 ```
 alias wp="cd /path/to/wingolfsplattform && export RUBYOPT=''"
 ```
