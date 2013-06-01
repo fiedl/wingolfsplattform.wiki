@@ -13,6 +13,12 @@ Für `magickwand` braucht man das Paket `imagemagick` in einer Version >= 6.8.2.
 ### 2.2. Das Paket `rmagick`
 Von `rmagick` braucht man die Version 2.13.2. Genauso wie bei `magickwand`, wird dieses Paket in der Version 2.13.2 mit dem oben abgedruckten Kommando installiert.
 
+Hat man `imagemagick` mit der folgenden USE-Flag-Kombination installiert, funktioniert die Installation von `rmagick` nicht.
+
+```
+media-gfx/imagemagick X bzip2 cxx jpeg lcms openmp pango png svg tiff truetype xml zlib -autotrace corefonts djvu fftw fontconfig fpx graphviz -hdri jbig jpeg2k lqr lzma opencl openexr perl -postscript q32 q64 q8 -raw -static-libs webp wmf
+```
+
 ### 2.3. `gem install bundle` schlägt mit Fehlermeldung `... no such file to load — auto_gem ...` fehl
 Um diesen Fehler zu beheben legt man sich in seiner Shell-RC folgenden alias an:
 ```
