@@ -408,8 +408,8 @@ Es empfiehlt sich Kurzbefehle für häufig verwendete Pfade anzulegen, um beispi
 ```bash
 # ~/.bashrc
 # ...
-alias cdw='cd /home/fiedl/rails/wingolfsplattform'
-alias cdy='cd /home/fiedl/rails/wingolfsplattform/vendor/engines/your_platform'
-alias cda='cd /home/fiedl/rails/wingolfsplattform/vendor/engines/your_platform/app/assets/javascripts/'
+alias cdw='cd ~/rails/wingolfsplattform'
+alias cdy='cd ~/rails/wingolfsplattform/vendor/engines/your_platform'
+alias cda='cd ~/rails/wingolfsplattform/vendor/engines/your_platform/app/assets/javascripts/'
 ```
 
