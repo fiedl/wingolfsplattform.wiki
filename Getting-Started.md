@@ -354,7 +354,7 @@ bundle exec rails console
 # rails console
 user = User.create( first_name: "Your First Name", last_name: "Your Last Name", email: "your.email@example.com", alias: "your.username" )
 user.activate_account
-Group.everyone!.admins! << user
+Group.everyone.admins << user
 ```
 
 Ein Passwort wird an die angegebene Adresse per E-Mail übermittelt.
