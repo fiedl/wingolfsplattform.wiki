@@ -30,3 +30,21 @@ Da Gentoo die MySQL-Datenbank nach der Installation nicht initialisiert, muss da
 ```
 /usr/bin/mysql_install_db
 ```
+### 2.5. `sendmail` verschickt keine Mails
+Es muss sichergestellt sein, dass die Ordner unter `/var/spool/` und deren
+Inhalt die richtigen Rechte haben.
+
+```
+drwxrwsrwx  2 smmsp smmsp 4096 Jun  3 12:22 clientmqueue
+drwxrwsrwt  2 mail  root  4096 Mar 25 12:55 mail
+drwxrwx---  2 smmsp root  4096 Jun  1 21:16 mqueue
+-rw-r--r-- 1 root  root     0 Jan 30 05:43 .keep
+
+clientmqueue:
+-rw-r--r-- 1 root  root     0 May 31 14:06 .keep_mail-mta_sendmail-0
+-rw------- 1 smmsp smmsp   43 Jun  3 12:22 sm-client.pid
+
+mail:
+total 8
+-rw-r--r-- 1 root root    0 Mar 25 12:55 .keep_net-mail_mailbase-0
+```
