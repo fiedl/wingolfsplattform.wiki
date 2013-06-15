@@ -24,6 +24,7 @@ Um diesen Fehler zu beheben, legt man sich in seiner Shell-RC folgenden alias an
 ```
 alias wp="cd /path/to/wingolfsplattform && export RUBYOPT=''"
 ```
+Dieser Fehler scheint allgemein mit `ruby-2.0.0p` aufzutreten. Sofern man noch andere Projekte hat, die man mit `ruby` in dieser Version schreiben möchte, empfiehlt sich `export RUBYOPT=''` global in die jeweilige Shell-RC zu schreiben.
 
 ### 2.4. MySQL-Datenbanken noch nicht initialisiert
 Da Gentoo die MySQL-Datenbank nach der Installation nicht initialisiert, muss das von Hand gemacht werden.
