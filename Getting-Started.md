@@ -143,13 +143,13 @@ git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-bu
 1. **Ruby-Version installieren:**
 ```bash
 # bash
-rbenv install 2.0.0-p0
+rbenv install 2.0.0-p247
 rbenv rehash
 ```
 1. Optional: Globale Ruby-Version setzen. Die zu verwendende Ruby-Version wird projektbezogen durch die Datei `.ruby-version` im Repository festgelegt. Sollte man jedoch auch an anderen Ruby-Programmen arbeiten, empfiehlt sich das Setzen einer globalen Version: 
 ```bash
 # bash
-rbenv global 2.0.0-p0
+rbenv global 2.0.0-p247
 ```
 1. **Die virtuellen Ruby-Binaries der Pfad-Variable hinzufügen:** 
 ```bash
@@ -177,7 +177,7 @@ Eine Ruby-Version lässt sich mit rbenv wie folgt installieren.
 
 ```bash
 # bash
-rbenv install 2.0.0-p0
+rbenv install 2.0.0-p247
 rbenv rehash
 exec $SHELL -l
 ```
@@ -363,7 +363,7 @@ Ein Passwort wird an die angegebene Adresse per E-Mail übermittelt.
 
 * Sollte beim Öffnen der Rails-Console ein Fehler bezüglich Readline angezeigt werden 
 ("uninitialized constant IRB::ReadlineInputMethod::Readline (NameError)"), 
-muss die Ruby-Version erneut installiert werden (oben wurde rb-readline via bundler installiert, da dieses Ruby-Paket im Gemfile vorkommt.): `rbenv install 2.0.0-p0 CONFIGURE_OPTS="--with-readline-dir=/usr/include/readline"`.
+muss die Ruby-Version erneut installiert werden (oben wurde rb-readline via bundler installiert, da dieses Ruby-Paket im Gemfile vorkommt.): `rbenv install 2.0.0-p247 CONFIGURE_OPTS="--with-readline-dir=/usr/include/readline"`.
 
 * **Manuelles Setzen des Passwortes**:
 ```ruby
