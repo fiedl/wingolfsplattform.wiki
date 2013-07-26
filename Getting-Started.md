@@ -381,9 +381,9 @@ account.save
 
 Die Anwendung verwendet Worker-Prozesse, die im Hintergrund Aufgaben ausführen, etwa E-Mails bearbeiten. 
 
-### Auf der Entwicklungsmaschine
+Die Liste der Hintergrund-Worker-Prozesse befindet sich in der Datei [Procfile](https://github.com/fiedl/wingolfsplattform/blob/master/Procfile) im Repository. Zur Verwaltung der Worker  wird [foreman](http://railscasts.com/episodes/281-foreman) verwendet. 
 
-Für Verwendung auf der lokalen Entwicklungsmaschine findet sich eine Liste der Worker in der Datei [Procfile](https://github.com/fiedl/wingolfsplattform/blob/master/Procfile). Zur Verwaltung der Worker auf der Entwicklungsmaschine wird [foreman](http://railscasts.com/episodes/281-foreman) verwendet. 
+Um die Worker auf der lokalen Entwicklungsmaschine zu starten bzw. zu stoppen, sind folgende Kommandos möglich:
 
 ```bash
 # bash (auf der Entwicklungsmaschine)
@@ -392,10 +392,7 @@ foreman start  # Worker starten
 foreman stop   # Worker ausschalten
 ```
 
-### Auf dem Produktiv-Server
-
-TODO: Auf dem Produktiv-Server werden die Worker mit Hilfe von Monit bzw. Cron verwaltet. 
-
+Auf dem Produktiv-Server erzeugt das Deployment-Skript einen Service `wingolfsplattform-workers`, der die Foreman-Worker in [Procfile](https://github.com/fiedl/wingolfsplattform/blob/master/Procfile) startet. Dieser Service wird seinerseits von [monit](http://mmonit.com/monit/) verwaltet. 
 
 ## Schritt 9: Kleine Helferlein
 
