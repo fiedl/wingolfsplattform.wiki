@@ -377,7 +377,27 @@ account.save
 * **E-Mail kommt nicht an**: Überprüfen, ob in `/var/log/mail.err` der Fehler `My unqualified host name unknown` gemeldet wird, lässt sich das Problem beheben, indem die `/etc/hosts` korrigiert wird: Es darf nur eine Zeile mit `127.0.0.1` beginnen. Siehe auch: [http://serverfault.com/questions/58363](http://serverfault.com/questions/58363)
 
 
-## Schritt 8: Kleine Helferlein
+## Schritt 8: Worker-Prozesse
+
+Die Anwendung verwendet Worker-Prozesse, die im Hintergrund Aufgaben ausführen, etwa E-Mails bearbeiten. 
+
+### Auf der Entwicklungsmaschine
+
+Für Verwendung auf der lokalen Entwicklungsmaschine findet sich eine Liste der Worker in der Datei [Procfile](https://github.com/fiedl/wingolfsplattform/blob/master/Procfile). Zur Verwaltung der Worker auf der Entwicklungsmaschine wird [foreman](http://railscasts.com/episodes/281-foreman) verwendet. 
+
+```bash
+# bash (auf der Entwicklungsmaschine)
+cd ~/rails/wingolfsplattform
+foreman start  # Worker starten
+foreman stop   # Worker ausschalten
+```
+
+### Auf dem Produktiv-Server
+
+TODO: Auf dem Produktiv-Server werden die Worker mit Hilfe von Monit bzw. Cron verwaltet. 
+
+
+## Schritt 9: Kleine Helferlein
 
 ### `git`-Branch in Shell
 
