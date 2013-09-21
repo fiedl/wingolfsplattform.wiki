@@ -94,8 +94,7 @@ Um die Applikation lokal auszuführen, wird eine Reihe von Hilfspaketen benötig
 libruby1.9.1 libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail
 ```
 
-### Ubuntu
-Unter Ubuntu beispielsweise können diese mit `apt-get install` installiert werden.
+Unter **Ubuntu** beispielsweise können diese mit `apt-get install` installiert werden.
 
 ```bash
 # bash
@@ -105,9 +104,7 @@ sudo aptitude remove graphicsmagick-libmagick-dev-compat
 sudo aptitude install libmagickwand-dev
 ```
 
-### Andere Systeme
-* [Tipps für Gentoo](https://github.com/fiedl/wingolfsplattform/wiki/Tipps-für-Gentoo)
-
+**Andere Systeme:** [Tipps für Gentoo](https://github.com/fiedl/wingolfsplattform/wiki/Tipps-für-Gentoo)
 
 **Trouble Shooting:** Es muss sichergestellt werden, dass `/usr/sbin/sendmail` auf der Entwicklungsmaschine installiert ist. Der Mailer erzeugt keine Fehlermeldung. Wenn man aber keine E-Mails von der Entwicklungsmaschine erhält, findet sich vielleicht etwas im Log: `/var/log/mail.err`.
 
@@ -164,7 +161,7 @@ exec $SHELL -l
 1. Überprüfen, ob alles funktioniert. Das folgende Kommando sollte die aktuelle Ruby-Version anzeigen: 
 ```bash
 # bash
-ruby --version`
+ruby --version
 ```
 
 **Weitere Informationen:** [https://github.com/sstephenson/rbenv/#installation](https://github.com/sstephenson/rbenv/#installation)
@@ -430,23 +427,7 @@ alias cdy='cd ~/rails/wingolfsplattform/vendor/engines/your_platform'
 alias cda='cd ~/rails/wingolfsplattform/vendor/engines/your_platform/app/assets/javascripts/'
 ```
 
-### `vim` anpassen zum Einhalten der Codingstyle-Richtlinien
+### Editor-Einstellungen
 
-Wer `vim` verwendet und die Parameter `tabstop` und `shiftwidth` nicht auf den Wert `2` gesetzt hat, der sollte seine `~/.vimrc` so anpassen, dass Dateien unter `~/.vim/ftplugin` automatisch eingebunden werden.
-
-```vim
-" ~/.vimrc
-" ...
-filetype plugin on
-```
-
-Im Verzeichnis `~/.vim/ftplugin` legt man sich dann eine Datei mit dem Namen `ruby.vim` an. Darin definiert man dann die für das Plattformprojekt geltenden Codingstyle-Richtlinien (Tabs entsprechen 2 Leerzeichen).
-
-```vim
-" ~/.vim/ftplugin/ruby.vim
-set tabstop=2		" insert 2 spaces for one tab
-set shiftwidth=2	" use 2 spaces for each step
-set expandtab           " use spaces instead of tabs
-```
-
-Dadurch wird jede Ruby-Datei, die man mit `vim` bearbeitet automatisch mit den richtigen Codingstyle-Richtlinien bearbeitet.
+* [Editor-Einstellungen für `vim`](https://github.com/fiedl/wingolfsplattform/wiki/Einstellungen-für-vim)
+* Mac OS: Am Besten [Textmate](https://github.com/textmate/textmate) verwenden!
