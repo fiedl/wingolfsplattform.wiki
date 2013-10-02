@@ -1,7 +1,8 @@
 Die vorliegende Anleitung führt durch die Installation der Entwicklungsumgebung bis zur Ausführung der automatisierten Tests der [Wingolfsplattform](https://github.com/fiedl/wingolfsplattform).
 
-**Betriebsystem:** Aufgrund ihrer aktuellen Popularität geht diese Anleitung exemplarisch von einer frischen Installation der **Linux-Distribution [Ubuntu](http://www.ubuntu.com/)** aus.
+**Betriebsystem:** 
 
+  * Aufgrund ihrer aktuellen Popularität geht diese Anleitung exemplarisch von einer frischen Installation der **Linux-Distribution [Ubuntu](http://www.ubuntu.com/)** aus.
   * [Tipps für Gentoo](Tipps für Gentoo)
   * [Tipps für Mac OS](Tipps für Mac OS)
 
