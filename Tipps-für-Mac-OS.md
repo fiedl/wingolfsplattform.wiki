@@ -15,13 +15,6 @@
 * Mit Hilfe von `brew doctor` alle bestehenden Probleme beheben.
 * Git installieren: `brew install git`. Außerdem ist der [Github-Gui-Client für Mac OS](https://central.github.com/mac/latest) recht gut.
 * Git Completion: `brew install bash-completion`. Dann den Anweisungen folgen, um sie einzubinden.
-* Hilfspakete für die Plattform: `brew install libxml2`
-libicu-dev 
-imagemagick 
-libmagick-dev 
-libmagickwand-dev 
-pwgen 
-sendmail
-`
+* Hilfspakete für die Plattform: `brew install libxml2 imagemagick pwgen` 
   
 Dann kann im [Getting-Started-Guide mit der Konfiguration von Git](https://github.com/fiedl/wingolfsplattform/wiki/Getting-Started#git-konfigurieren) fortgefahren werden.
