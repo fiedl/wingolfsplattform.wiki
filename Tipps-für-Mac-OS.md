@@ -15,7 +15,14 @@
 * Mit Hilfe von `brew doctor` alle bestehenden Probleme beheben.
 * Git installieren: `brew install git`. Außerdem ist der [Github-Gui-Client für Mac OS](https://central.github.com/mac/latest) recht gut.
 * Git Completion: `brew install bash-completion`. Dann den Anweisungen folgen, um sie einzubinden.
-* Hilfspakete für die Plattform: `brew install libxml2 icu4c imagemagick pwgen mysql` 
+* Hilfspakete für die Plattform: `brew install libxml2 icu4c imagemagick pwgen` 
+* MySQL: 
+    ```bash
+    brew install mysql
+    ln -sfv /usr/local/opt/mysql/*.plist ~/Library/LaunchAgents
+    launchctl load ~/Library/LaunchAgents/homebrew.mxcl.mysql.plist
+    mysql_secure_installation
+    ```
   
 Dann kann im [Getting-Started-Guide mit der Konfiguration von Git](https://github.com/fiedl/wingolfsplattform/wiki/Getting-Started#git-konfigurieren) fortgefahren werden.
 
