@@ -23,7 +23,8 @@
     launchctl load ~/Library/LaunchAgents/homebrew.mxcl.mysql.plist
     mysql_secure_installation
     ```
-  
+* PhantomJS: `brew install phantomjs`
+
 Dann kann im [Getting-Started-Guide mit der Konfiguration von Git](https://github.com/fiedl/wingolfsplattform/wiki/Getting-Started#git-konfigurieren) fortgefahren werden.
 
 ### Trouble Shotting
