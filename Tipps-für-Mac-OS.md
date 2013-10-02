@@ -18,3 +18,14 @@
 * Hilfspakete für die Plattform: `brew install libxml2 icu4c imagemagick pwgen mysql` 
   
 Dann kann im [Getting-Started-Guide mit der Konfiguration von Git](https://github.com/fiedl/wingolfsplattform/wiki/Getting-Started#git-konfigurieren) fortgefahren werden.
+
+### Trouble Shotting
+
+#### Kann `rmagick` nicht installieren.
+
+Wenn das gem `rmagick` bei der Installation einen Fehler meldet, schafft [dieser Trick](http://stackoverflow.com/a/15180272/2066546) Abhilfe:
+
+```bash
+brew remove imagemagick
+brew install imagemagick --disable-openmp --build-from-source
+```
