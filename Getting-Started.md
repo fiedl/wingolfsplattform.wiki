@@ -280,6 +280,33 @@ bundle exec rake bootstrap:all
 bundle exec rake wingolf_groups:all wingolf_standard_workflows:all  # this may take some time
 ```
 
+### Redis-Datenbank
+
+Um metrische Daten zu sammeln, z.B. CPU-Last, Anzahl der Requests, etc., verwenden wir [fnordmetric](https://github.com/paulasmuth/fnordmetric). Als Datenspeicher wird eine [redis](http://redis.io)-Datenbank verwendet.
+
+Es muss also zunächst **redis installiert** werden: 
+
+```bash
+# bash
+sudo apt-get install redis
+```
+
+**Dienst starten**: Um die metrischen Daten aufzubereiten und eine GUI zur Darstellung zur Verfügung zu stellen, muss ein Hintergrund-Dienst gestartet werden. Dies geschieht in [Schritt 8](https://github.com/fiedl/wingolfsplattform/wiki/Getting-Started#schritt-8-worker-prozesse) automatisch mit. Manuell kann der Dienst jedoch wie folgt gestartet werden (Abbruch mit Ctrl-C):
+
+```bash
+# bash
+cd ~/rails/wingolfsplattform
+bundle exec foreman start fnordmetric
+```
+
+**Web-Interface-GUI**: http://localhost:4242
+
+**Daten zurücksetzen**: Sollten die metrischen Daten zurückgesetzt werden müssen, ist dies in der Rails-Konsole mit folgendem Kommando zu erreichen. **Vorsicht!** Das löscht die gesamte Redis-Datenbank. Das ist nur bedenklich, falls die Redis-Datenbank auf dem Entwicklungsrechner noch für andere Zwecke verwendet wird.
+
+```ruby
+# rails console   (bundle exec rails console)
+Redis.new(port: 6379).flushall
+```
 
 ## Schritt 6: Automatisierte Tests
 
