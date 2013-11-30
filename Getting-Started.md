@@ -83,6 +83,7 @@ Der so erzeugte Schlüssel kann mit `cat .ssh/id_rsa.pub` angezeigt werden. Der 
 
 ```bash
 # bash
+mkdir ~/rails
 cd ~/rails
 git clone git@github.com:fiedl/wingolfsplattform.git
 ```
