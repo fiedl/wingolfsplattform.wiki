@@ -289,7 +289,7 @@ Es muss also zunächst **redis installiert** werden:
 
 ```bash
 # bash
-sudo apt-get install redis
+sudo apt-get install redis-server
 ```
 
 **Dienst starten**: Um die metrischen Daten aufzubereiten und eine GUI zur Darstellung zur Verfügung zu stellen, muss ein Hintergrund-Dienst gestartet werden. Dies geschieht in [Schritt 8](https://github.com/fiedl/wingolfsplattform/wiki/Getting-Started#schritt-8-worker-prozesse) automatisch mit. Manuell kann der Dienst jedoch wie folgt gestartet werden (Abbruch mit Ctrl-C):
