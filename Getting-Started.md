@@ -132,8 +132,8 @@ Wir empfehlen die Verwendung von [rbenv](https://github.com/sstephenson/rbenv), 
 ### Installation von rbenv
 
 1. Optional: Gegebenenfalles Ruby über die systemeigene Paketverwaltung deinstallieren.
-1. Optional: Gegebenenfalles [rvm entfernen](http://stackoverflow.com/questions/3558656/how-to-remove-rvm-ruby-version-manager-from-my-system).
-1. **rbenv installieren:** 
+2. Optional: Gegebenenfalles [rvm entfernen](http://stackoverflow.com/questions/3558656/how-to-remove-rvm-ruby-version-manager-from-my-system).
+3. **rbenv installieren:** 
 ```bash
 # bash
 git clone git://github.com/sstephenson/rbenv.git ~/.rbenv
@@ -161,17 +161,17 @@ exec $SHELL -l
 # bash
 rbenv global 2.0.0-p247
 ```
-1. **Die virtuellen Ruby-Binaries der Pfad-Variable hinzufügen:** 
+2. **Die virtuellen Ruby-Binaries der Pfad-Variable hinzufügen:** 
 ```bash
 # bash
 echo 'export PATH="$HOME/.rbenv/shims:$PATH"' >> ~/.bashrc # oder .zshrc{,.local}
 ```
-1. **Die Shell reinitialisieren:** 
+3. **Die Shell reinitialisieren:** 
 ```bash
 # bash
 exec $SHELL -l
 ```
-1. Überprüfen, ob alles funktioniert. Das folgende Kommando sollte die aktuelle Ruby-Version anzeigen: 
+4. Überprüfen, ob alles funktioniert. Das folgende Kommando sollte die aktuelle Ruby-Version anzeigen: 
 ```bash
 # bash
 ruby --version
