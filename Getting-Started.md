@@ -113,7 +113,7 @@ sudo aptitude install libmagickwand-dev
 
 **Trouble Shooting:** Es muss sichergestellt werden, dass `/usr/sbin/sendmail` auf der Entwicklungsmaschine installiert ist. Der Mailer erzeugt keine Fehlermeldung. Wenn man aber keine E-Mails von der Entwicklungsmaschine erhält, findet sich vielleicht etwas im Log: `/var/log/mail.err`.
 
-Es muss sichergestellt sein, dass in `/etc/hosts/` die Loop-Back-Schleife richtig definiert ist, z.B. 
+Es muss sichergestellt sein, dass in `/etc/hosts` die Loop-Back-Schleife richtig definiert ist, z.B. 
 
 ```
 # /etc/hosts
