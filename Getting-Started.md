@@ -142,13 +142,21 @@ echo 'eval "$(rbenv init -)"' >> ~/.bashrc # oder .zshrc{,.local} oder ...
 exec $SHELL -l
 git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
 ```
-1. **Ruby-Version installieren:**
+**Weitere Informationen:** [https://github.com/sstephenson/rbenv/#installation](https://github.com/sstephenson/rbenv/#installation)
+ 
+### Installation einer Ruby-Version
+ 
+Aktuell verwenden wir jeweils die Ruby-Version, die in der Datei [.ruby-version](https://github.com/fiedl/wingolfsplattform/blob/master/.ruby-version) angegeben ist. 
+
+Eine Ruby-Version lässt sich mit rbenv wie folgt installieren.
+
 ```bash
 # bash
 rbenv install 2.0.0-p247
 rbenv rehash
+exec $SHELL -l
 ```
-1. Optional: Globale Ruby-Version setzen. Die zu verwendende Ruby-Version wird projektbezogen durch die Datei `.ruby-version` im Repository festgelegt. Sollte man jedoch auch an anderen Ruby-Programmen arbeiten, empfiehlt sich das Setzen einer globalen Version: 
+1. Optional: Sollte man jedoch auch an anderen Ruby-Programmen arbeiten, empfiehlt sich das Setzen einer globalen Version: 
 ```bash
 # bash
 rbenv global 2.0.0-p247
@@ -169,21 +177,6 @@ exec $SHELL -l
 ruby --version
 ```
 
-**Weitere Informationen:** [https://github.com/sstephenson/rbenv/#installation](https://github.com/sstephenson/rbenv/#installation)
- 
-### Installation einer Ruby-Version
- 
-Aktuell verwenden wir jeweils die Ruby-Version, die in der Datei [.ruby-version](https://github.com/fiedl/wingolfsplattform/blob/master/.ruby-version) angegeben ist. 
-
-Eine Ruby-Version lässt sich mit rbenv wie folgt installieren.
-
-```bash
-# bash
-rbenv install 2.0.0-p247
-rbenv rehash
-exec $SHELL -l
-```
- 
 ### Gem Bundler installieren
 
 Ruby bringt eine eigene Paketverwaltung mit, mit dessen Hilfe schnell die Ruby-Pakete installiert werden können, die für ein Projekt notwendig sind. Die nötigen Pakete sind in der Datei [Gemfile](https://github.com/fiedl/wingolfsplattform/blob/master/Gemfile) spezifiziert und können mit dem [gem bundler](http://gembundler.com/) installiert werden. Der Bundler muss hierzu vorher wie folgt installiert werden:
