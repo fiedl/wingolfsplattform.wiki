@@ -96,7 +96,7 @@ Damit wird das Repository in das lokale Verzeichnis `~/rails/wingolfsplattform` 
 Um die Applikation lokal auszuführen, wird eine Reihe von Hilfspaketen benötigt:
 
 ```
-libruby1.9.1 libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail
+libruby1.9.1 libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail mysql-server-5.5 libmysql++-dev libmysqlclient-dev
 ```
 
 Unter **Ubuntu** beispielsweise können diese mit `apt-get install` installiert werden.
@@ -107,6 +107,7 @@ sudo apt-get install aptitude
 sudo aptitude -y install libruby1.9.1 libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail
 sudo aptitude remove graphicsmagick-libmagick-dev-compat
 sudo aptitude install libmagickwand-dev
+sudo aptitude -y install mysql-server-5.5 libmysql++-dev libmysqlclient-dev
 ```
 
 **Andere Systeme:** [Tipps für Gentoo](https://github.com/fiedl/wingolfsplattform/wiki/Tipps-für-Gentoo)
