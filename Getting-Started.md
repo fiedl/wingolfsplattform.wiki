@@ -389,7 +389,8 @@ Ein Passwort wird an die angegebene Adresse per E-Mail übermittelt.
 muss die Ruby-Version erneut installiert werden (oben wurde rb-readline via bundler installiert, da dieses Ruby-Paket im Gemfile vorkommt.): `rbenv install 2.0.0-p247 CONFIGURE_OPTS="--with-readline-dir=/usr/include/readline"`.
 
 * **Manuelles Setzen des Passwortes**: 
-Wählen Sie ein Passwort mit mindestens 8 Zeichen.
+Es ist ein Passwort mit mindestens 8 Zeichen erforderlich.
+
 ```ruby
 # rails console
 user = User.first
