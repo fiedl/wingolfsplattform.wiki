@@ -388,7 +388,8 @@ Ein Passwort wird an die angegebene Adresse per E-Mail übermittelt.
 ("uninitialized constant IRB::ReadlineInputMethod::Readline (NameError)"), 
 muss die Ruby-Version erneut installiert werden (oben wurde rb-readline via bundler installiert, da dieses Ruby-Paket im Gemfile vorkommt.): `rbenv install 2.0.0-p247 CONFIGURE_OPTS="--with-readline-dir=/usr/include/readline"`.
 
-* **Manuelles Setzen des Passwortes**:
+* **Manuelles Setzen des Passwortes**: 
+Wählen Sie ein Passwort mit mindestens 8 Zeichen.
 ```ruby
 # rails console
 user = User.first
