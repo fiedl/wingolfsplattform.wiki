@@ -361,8 +361,6 @@ Dieser Server-Prozess muss im Hintergrund weiter laufen. Es bietet sich an, ihn 
 
 Nach Start des Servers ist die lokale Anwendung im Browser unter der Url [http://localhost:3000](http://localhost:3000) erreichbar.
 
-Gegebenenfalls ist eine HTTP-Authentifikation von Nöten, die aus Sicherheitsgründen temporär installiert wurde: Benutzer: `aki`, Passwort: `deleted-string`.
-
 ### Benutzer erstellen
 
 Um sich im Browser am System anzumelden, muss zunächst ein Benutzer erstellt werden:
