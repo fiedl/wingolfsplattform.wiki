@@ -32,7 +32,7 @@ Die Authentifizierung gewährleisten wir mittels [Devise](https://github.com/pla
 >
 >* There SHOULD be a logical difference between administrative lockout and failed login lockout, so that re-enabling all users en masse does not unlock administratively locked users 
 >
->* Medium value applications SHOULD and High value applications MUST provide a mechanism to re-authenticate or transaction sign high value transactions
+>* Medium value applications SHOULD and High value applications MUST provide a mechanism to re-authenticate or transaction sign high value transactions _(Wir gelten als "low value" Anwendung)_
 >* Applications MUST protect credentials from common authentication attacks as detailed in the Testing Guide. Following the sections in this chapter will produce such an outcome 
 >
 > Things not to do:
