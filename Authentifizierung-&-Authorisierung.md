@@ -43,6 +43,18 @@ Die Authentifizierung gewährleisten wir mittels [Devise](https://github.com/pla
 >* Applications MUST NOT implement questions and answers as they are contrary to most privacy regimes and ineffective _(Wir verwenden keine "Sicherheits"-fragen)_
 >* Applications SHOULD NOT rely on infrastructure authentication, such as REFERER headers or the client's DNS or IP address as these can be faked  _(Wir nutzen keine REFERER headers oder IP-Adressen für die Authentifizierung)_
 
+>  Password Guidelines
+>
+> Passwords are intrinsically weak. Therefore, your application should encourage good password practices:
+>
+>* Credentials should only traverse encrypted links
+>* Store the password in a strongly hashed and salted format to prevent rainbow table attacks.
+>* Pass phrases (long passwords over 20 characters in length) should be encouraged
+>* Short passwords should be prohibited
+>* Do not force folks to change passwords frequently as this results in the users writing the passwords down insecurely
+>* Where suitable, try to share the credential with as many low value systems as possible to encourage one single high quality password
+>* Allow expert users to store strong passwords in approved password managers. Encourage them to use unique random passwords for each service 
+
 # Authorisierung
 
 Die Authorisierung gewährleisten wir mittels [CanCan](https://github.com/ryanb/cancan)
