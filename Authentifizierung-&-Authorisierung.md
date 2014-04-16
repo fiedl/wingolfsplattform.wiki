@@ -48,10 +48,10 @@ Die Authentifizierung gewährleisten wir mittels [Devise](https://github.com/pla
 > Passwords are intrinsically weak. Therefore, your application should encourage good password practices:
 >
 >* Credentials should only traverse encrypted links _(wird immer über https gesendet)_
->* Store the password in a strongly hashed and salted format to prevent rainbow table attacks. _(wir verwenden bcrypt)_
+>* Store the password in a strongly hashed and salted format to prevent rainbow table attacks. _(Wir verwenden bcrypt)_
 >* Pass phrases (long passwords over 20 characters in length) should be encouraged
 >* Short passwords should be prohibited
->* Do not force folks to change passwords frequently as this results in the users writing the passwords down insecurely _(wird nicht erzwungen)_
+>* Do not force folks to change passwords frequently as this results in the users writing the passwords down insecurely _(Wird nicht erzwungen)_
 >* Where suitable, try to share the credential with as many low value systems as possible to encourage one single high quality password **TODO: OAUTH erlauben**
 >* Allow expert users to store strong passwords in approved password managers. Encourage them to use unique random passwords for each service
 
