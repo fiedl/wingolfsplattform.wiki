@@ -28,7 +28,7 @@ Die Authentifizierung gewährleisten wir mittels [Devise](https://github.com/pla
 >* Authentication and registration processes, particularly login failures, SHOULD provide no information as to if an account exists or password or is wrong. A single error message for the end user covering both scenarios is more than adequate **TODO**
 >* All pages SHOULD have an effective logout button on every single page in a common location _(Wird in der 'roten Leiste' überall angeboten)_
 >* Applications SHOULD possess administrative functions to detail and manage never logged in accounts, idle accounts, and accounts that have been administratively- or soft- locked
->* Passwords MUST be easily changed. Applications MAY include password strength indicators or provide a random password generator function _(Administratoren können mit einem einfachen klick neue zufällige Passwörter generieren)_ **TODO: Eigene Passwörter wählen, mit einer Hürde für Passwortstärke
+>* Passwords MUST be easily changed. Applications MAY include password strength indicators or provide a random password generator function _(Administratoren können mit einem einfachen klick neue zufällige Passwörter generieren)_ **TODO: Eigene Passwörter wählen, mit einer Hürde für Passwortstärke**
 >
 >* There SHOULD be a logical difference between administrative lockout and failed login lockout, so that re-enabling all users en masse does not unlock administratively locked users 
 >
