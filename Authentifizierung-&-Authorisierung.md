@@ -54,6 +54,15 @@ Die Authentifizierung gewährleisten wir mittels [Devise](https://github.com/pla
 >* Do not force folks to change passwords frequently as this results in the users writing the passwords down insecurely _(Wird nicht erzwungen)_
 >* Where suitable, try to share the credential with as many low value systems as possible to encourage one single high quality password **TODO: OAUTH erlauben**
 >* Allow expert users to store strong passwords in approved password managers. Encourage them to use unique random passwords for each service
+>  Remember Me
+
+> Implementing remember me functionality can be incredibly hard. Often software will just embed the username and password in headers or cookies, or a hash or crypto blob of the same. Based upon your risk profile, your application:
+
+>* High value applications MUST NOT possess remember me functionality.
+>[...]
+>* Low value applications MAY include an opt-in remember me function. There should be a warning to the user that this option is insecure, particularly on public computers. **Im Moment ist Remember Me immer und für immer an. Es gibt einen Hinweis.**
+
+
 
 # Authorisierung
 
