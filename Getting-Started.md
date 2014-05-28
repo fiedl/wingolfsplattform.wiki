@@ -272,7 +272,7 @@ bundle exec rake db:create db:migrate
 
 # fill in initial data
 bundle exec rake bootstrap:all
-bundle exec rake wingolf_groups:all wingolf_standard_workflows:all  # this may take some time
+bundle exec rake import:corporations import:standard_workflows  # this may take some time
 ```
 
 ### Redis-Datenbank
