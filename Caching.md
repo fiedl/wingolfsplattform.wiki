@@ -21,35 +21,71 @@ class Foo
   def delete_cached_expensive_method
     Rails.cache.delete [self, 'expensive_method']
   end
+
+  def fill_cache
+    cached_expensive_method
+    # ...
+  end
+  def delete_cache
+    delete_cached_expensive_method
+    # ...
+  end
+end
 ```
 
+To get the cached result, one may call `foo.cached_expensive_method`, to get the uncached, freshly calculated one, `foo.expensive_method`.
 
-* Model- und ggf. Fragment-Caching, aber kein Page-Caching.
-* Teure Methoden sollen als gecachte und ungecachte Version existieren:
+## Caching in This Application
+
+Since this requires a lot of model code to only manage the cache, we have extended `ActiveRecord::Base` to incorporate a large part of this code.
+
+* No need to define a `cached_expensive_method`.
+* No need to define a `delete_cached_expensive_method`.
+* No need to include the cached method in the `delete_cache` method.
+* But one has to include the method to cache in the `fill_cache` method.
+
+Thus, the above example code, looks like this in our application:
+
+```
+class Foo
+  def expensive_method
+    # expensive calculation, which could take several seconds of queries and processing.
+  end
+
+  def fill_cache
+    cached(:expensive_method)
+    # ...
+  end
+end
+```
+
+**To get the cached result, one may call `foo.cached(:expensive_method)`, to get the uncached, freshly calculated one, `foo.expensive_method`.**
+
+Although this might not be applicable to all situations, one can also use the `cached` method for methods with arguments: Call `foo.cached(:expensive_method, bar)` to get the cached `foo.expensive_method(bar)`.
+
+## Writing Specs
+
+There are three points to watch out for in specs.
+
+1. The application cache is reset between separate specs.
+1. The automatic cache invalidation is only exact to whole seconds, because, internally, the `updated_at` column is used in the cache keys. If you suspect a spec to fail due to this point, do not use `sleep 2` to wait for the cache to be invalidated. Instead use `wait_for_cache`, which simulates time elapse using the [Timecop gem](https://github.com/travisjeffery/timecop).
+1. Make sure to test if the cache is properly invalidated when dependent data has changed. For example:
 
   ```ruby
-  class Foo
-    def expensive_bar
-      # expensive operations
-    end
-    def cached_expensive_bar
-      Rails.cache.fetch(['Foo', id, 'expensive_bar'], expires_in: 1.week) { expensive_bar }
-    end
-    def delete_cached_expensive_bar
-      Rails.cache.delete ['Foo', id, 'expensive_bar']
-    end
-    
-    def cache
-      # ...
-      cached_expensive_bar
-    end
-    def delete_cache
-      # ...
-      delete_cached_expensive_bar
-    end
-  end
+  group = create :group
+  user = create :user
+
+  group.cached(:members)
+  group.members << user
+  wait_for_cache
+
+  group.cached(:members).should include user
   ```
 
-* TODO: Hierfür vermutlich am Besten eine Hilfs-Methode erstellen, sodass man nur noch `cache_instance_method :expensive_bar` aufrufen muss.
+## Nightly Caching
 
-* Caches werden in `lib/tasks/cache.rake` erneuert, falls abgelaufen. Der Task wird jede Nacht ausgeführt.
+We use a rake task at [lib/tasks/cache.rake](https://github.com/fiedl/wingolfsplattform/blob/master/lib/tasks/cache.rake) to fill expired and invalidated caches. This task calls the `fill_cache` method on several objects including all users, groups and memberships.
+
+Manually, this task can be executed by calling `bundle exec rake cache:all`.
+
+The task is automatically executed on a nightly basis.
