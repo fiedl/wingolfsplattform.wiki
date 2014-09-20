@@ -6,9 +6,11 @@ Since the application view heavily depend on the current user, we do not use [pa
 
 Since we often do several deployments per day and perform one to two machine reboots per week, we use a [file store](http://guides.rubyonrails.org/caching_with_rails.html#activesupport-cache-filestore) rather than having the cache in memory. Otherwise, we would have to rebuild the entire cache after each deployment or restart, which could take several hours, in which the application would suffer from timeouts.
 
-## Model Caching
+## Model Caching: Old Mechanism
 
 The basic idea of model caching is to cache time-expensive methods instead of executing the expensive code on every call.
+
+*Please note, the following example represents our previous caching mechanism in order to describe the basic ideas of model caching. If you are looking for the current way to do it, please refer to the sections below.*
 
 ```ruby
 class Foo
@@ -31,22 +33,44 @@ class Foo
     # ...
   end
 end
+
+# From outside:
+foo.expensive_method         # uncached version
+foo.cached_expensive_method  # cached version
 ```
 
-To get the cached result, one may call `foo.cached_expensive_method`, to get the uncached, freshly calculated one, `foo.expensive_method`.
+## Caching in This Application: New ways to do the same
 
-## Caching in This Application
+There are two new ways to do the same: In variant 1, the instance method takes the responsibility to cache. In variant 2, the caller of the instance method, which in most cases would be a helper or a view, is responsible for requesting the cached version.
 
-Since this requires a lot of model code to only manage the cache, we have extended `ActiveRecord::Base` to incorporate a large part of this code.
+Both variants have their use cases, but variant 1 is recommended.
 
-* No need to define a `cached_expensive_method`.
-* No need to define a `delete_cached_expensive_method`.
-* No need to include the cached method in the `delete_cache` method.
-* But one has to include the method to cache in the `fill_cache` method.
+### Variant 1: The expensive method introduces caching by default (recommended)
 
-Thus, the above example code, looks like this in our application:
+```ruby
+class Foo
+  def expensive_method
+    cached do
+      # expensive calculation, which could take several seconds of queries and processing.
+    end
+  end
 
+  def fill_cache
+    expensive_method
+    # ...
+  end
+end
+
+# From outside:
+foo.expensive_method                           # cached version
+foo.cached(:expensive_method)                  # cached version
+foo.uncached(:expensive_method)                # uncached version
+Rails.cache.uncached { foo.expensive_method }  # uncached version
 ```
+
+### Variant 2: The expensive method is not responsible for caching
+
+```ruby
 class Foo
   def expensive_method
     # expensive calculation, which could take several seconds of queries and processing.
@@ -57,11 +81,41 @@ class Foo
     # ...
   end
 end
+
+# From outside:
+foo.expensive_method                           # uncached version
+foo.cached(:expensive_method)                  # cached version
+foo.uncached(:expensive_method)                # uncached version
+Rails.cache.uncached { foo.expensive_method }  # uncached version
 ```
 
-**To get the cached result, one may call `foo.cached(:expensive_method)`, to get the uncached, freshly calculated one, `foo.expensive_method`.**
+### Under the hood
 
-Although this might not be applicable to all situations, one can also use the `cached` method for methods with arguments: Call `foo.cached(:expensive_method, bar)` to get the cached `foo.expensive_method(bar)`.
+* [ActiveRecordCacheExtension](https://github.com/fiedl/wingolfsplattform/blob/e40158693d3b247d36730169667c5f2be044d093/vendor/engines/your_platform/app/models/active_record_cache_extension.rb)
+* [CacheStoreExtension](https://github.com/fiedl/wingolfsplattform/blob/e40158693d3b247d36730169667c5f2be044d093/vendor/engines/your_platform/app/models/cache_store_extension.rb)
+
+### Watch out!
+
+* The cache invalidation takes at least one second, since the `updated_at` column is part of the cache key. In 
+specs, use the `wait_for_cache` method if you run into problems. See section [Writing Specs](#writing-specs) below.
+
+* If you introduce new caching (in both, variant 1 or 2), make sure to call the proper method in the `fill_cache` method of the concerning class. Otherwise, the cache won't be filled in the nightly rake task.
+
+### Advantages
+
+* Less code duplication when writing model caches.
+  * No need to define a `cached_expensive_method`.
+  * No need to define a `delete_cached_expensive_method`.
+  * No need to include the cached method in the `delete_cache` method.
+  * But one has to include the method to cache in the `fill_cache` method.
+
+* There are ways to make sure to get the cached or the uncached version:
+
+  ```ruby
+  user.cached(:title)
+  user.uncached(:title)
+  Rails.cache.uncached { user.title }
+  ```
 
 ## Writing Specs
 
@@ -89,3 +143,6 @@ We use a rake task at [lib/tasks/cache.rake](https://github.com/fiedl/wingolfspl
 Manually, this task can be executed by calling `bundle exec rake cache:all`.
 
 The task is automatically executed on a nightly basis.
+
+
+
