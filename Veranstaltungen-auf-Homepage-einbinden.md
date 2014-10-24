@@ -53,6 +53,10 @@ Auf der Verbindungs-Homepage kann dann folgendes Minimal-Beispiel zur Anwendung 
 </script>
 ```
 
+## Ergebnis
+
+![Ergebnis](img/Bildschirmfoto%202014-10-24%20um%2017.06.33.png)
+
 ## Demo
 
 * **Minimal-Beispiel**: http://jsfiddle.net/fiedl/obn1chgh/2/
