@@ -1,6 +1,6 @@
 Die vorliegende Anleitung führt durch die Installation der Entwicklungsumgebung bis zur Ausführung der automatisierten Tests der [Wingolfsplattform](https://github.com/fiedl/wingolfsplattform).
 
-**Betriebsystem:** 
+**Betriebsystem:**
 
   * Aufgrund ihrer aktuellen Popularität geht diese Anleitung exemplarisch von einer frischen Installation der **Linux-Distribution [Ubuntu](http://www.ubuntu.com/)** aus.
   * [Tipps für Gentoo](Tipps für Gentoo)
@@ -30,7 +30,7 @@ Hier eine kurze Auswahl einführender Literatur zur Versionsverwaltungs-Software
 Unter Ubuntu wird [git](http://git-scm.com/) wie folgt installiert.
 
 ```bash
-# bash 
+# bash
 sudo apt-get install git git-completion
 ```
 
@@ -110,11 +110,13 @@ sudo aptitude install libmagickwand-dev
 sudo aptitude -y install mysql-server-5.5 libmysql++-dev libmysqlclient-dev
 ```
 
-**Andere Systeme:** [Tipps für Gentoo](https://github.com/fiedl/wingolfsplattform/wiki/Tipps-für-Gentoo)
+**Andere Systeme:**
+* [Tipps für Gentoo](Tipps für Gentoo)
+* [Tipps für Mac OS](Tipps für Mac OS)
 
 **Trouble Shooting:** Es muss sichergestellt werden, dass `/usr/sbin/sendmail` auf der Entwicklungsmaschine installiert ist. Der Mailer erzeugt keine Fehlermeldung. Wenn man aber keine E-Mails von der Entwicklungsmaschine erhält, findet sich vielleicht etwas im Log: `/var/log/mail.err`.
 
-Es muss sichergestellt sein, dass in `/etc/hosts` die Loop-Back-Schleife richtig definiert ist, z.B. 
+Es muss sichergestellt sein, dass in `/etc/hosts` die Loop-Back-Schleife richtig definiert ist, z.B.
 
 ```
 # /etc/hosts
@@ -134,7 +136,7 @@ Wir empfehlen die Verwendung von [rbenv](https://github.com/sstephenson/rbenv), 
 
 1. Optional: Gegebenenfalles Ruby über die systemeigene Paketverwaltung deinstallieren.
 2. Optional: Gegebenenfalles [rvm entfernen](http://stackoverflow.com/questions/3558656/how-to-remove-rvm-ruby-version-manager-from-my-system).
-3. **rbenv installieren:** 
+3. **rbenv installieren:**
 ```bash
 # bash
 git clone git://github.com/sstephenson/rbenv.git ~/.rbenv
@@ -144,39 +146,38 @@ exec $SHELL -l
 git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
 ```
 **Weitere Informationen:** [https://github.com/sstephenson/rbenv/#installation](https://github.com/sstephenson/rbenv/#installation)
- 
+
 ### Installation einer Ruby-Version
- 
-Aktuell verwenden wir jeweils die Ruby-Version, die in der Datei [.ruby-version](https://github.com/fiedl/wingolfsplattform/blob/master/.ruby-version) angegeben ist. 
 
-Eine Ruby-Version lässt sich mit rbenv wie folgt installieren.
+Aktuell verwenden wir jeweils die Ruby-Version, die in der Datei [.ruby-version](https://github.com/fiedl/wingolfsplattform/blob/master/.ruby-version) angegeben ist.
 
-```bash
-# bash
-rbenv install 2.0.0-p247
-rbenv rehash
-exec $SHELL -l
-```
-1. Optional: Sollte man jedoch auch an anderen Ruby-Programmen arbeiten, empfiehlt sich das Setzen einer globalen Version: 
-```bash
-# bash
-rbenv global 2.0.0-p247
-```
-2. **Die virtuellen Ruby-Binaries der Pfad-Variable hinzufügen:** 
-```bash
-# bash
-echo 'export PATH="$HOME/.rbenv/shims:$PATH"' >> ~/.bashrc # oder .zshrc{,.local}
-```
-3. **Die Shell reinitialisieren:** 
-```bash
-# bash
-exec $SHELL -l
-```
-4. Überprüfen, ob alles funktioniert. Das folgende Kommando sollte die aktuelle Ruby-Version anzeigen: 
-```bash
-# bash
-ruby --version
-```
+1. Eine Ruby-Version lässt sich mit rbenv wie folgt installieren.
+  ```bash
+  # bash
+  rbenv install 2.0.0-p247
+  rbenv rehash
+  exec $SHELL -l
+  ```
+1. Optional: Sollte man jedoch auch an anderen Ruby-Programmen arbeiten, empfiehlt sich das Setzen einer globalen Version:
+  ```bash
+  # bash
+  rbenv global 2.0.0-p247
+  ```
+2. **Die virtuellen Ruby-Binaries der Pfad-Variable hinzufügen:**
+  ```bash
+  # bash
+  echo 'export PATH="$HOME/.rbenv/shims:$PATH"' >> ~/.bashrc # oder .zshrc{,.local}
+  ```
+3. **Die Shell reinitialisieren:**
+  ```bash
+  # bash
+  exec $SHELL -l
+  ```
+4. Überprüfen, ob alles funktioniert. Das folgende Kommando sollte die aktuelle Ruby-Version anzeigen:
+  ```bash
+  # bash
+  ruby --version
+  ```
 
 ### Gem Bundler installieren
 
@@ -217,7 +218,7 @@ sudo aptitude -y install mysql-server-5.5 libmysql++-dev libmysqlclient-dev
 mysql_secure_installation
 ```
 
-Hierbei sollte ein Passwort für den Datenbank-Root-Benutzer generiert werden (standardmäßig leer). 
+Hierbei sollte ein Passwort für den Datenbank-Root-Benutzer generiert werden (standardmäßig leer).
 Ein neues Passwort kann hierbei beispielsweise mit `pwgen 20` generiert werden. (Sonderzeichen bereiten unter Umständen Probleme. Daher nicht die `pwgen`-Option `-y` verwenden.)
 Für die restlichen Einstellungen kann jeweils der Standard-Option gefolgt werden.
 
@@ -277,26 +278,23 @@ bundle exec rake import:corporations import:standard_workflows  # this may take 
 
 ### Redis-Datenbank
 
-Um metrische Daten zu sammeln, z.B. CPU-Last, Anzahl der Requests, etc., verwenden wir [fnordmetric](https://github.com/paulasmuth/fnordmetric). Als Datenspeicher wird eine [redis](http://redis.io)-Datenbank verwendet.
-
-Es muss also zunächst **redis installiert** werden: 
+Zum Caching und für Worker-Abläufe verwenden wir eine [Redis-Datenbank](http://redis.io).
+Es muss also zunächst **redis installiert** werden:
 
 ```bash
 # bash
 sudo apt-get install redis-server
 ```
 
-**Dienst starten**: Um die metrischen Daten aufzubereiten und eine GUI zur Darstellung zur Verfügung zu stellen, muss ein Hintergrund-Dienst gestartet werden. Dies geschieht in [Schritt 8](https://github.com/fiedl/wingolfsplattform/wiki/Getting-Started#schritt-8-worker-prozesse) automatisch mit. Manuell kann der Dienst jedoch wie folgt gestartet werden (Abbruch mit Ctrl-C):
+**Dienst starten**: Die Hintergrund-Dienste werden in der Entwicklungsumgebung mit Foreman gestartet. Weitere Informationen im [Schritt 8](https://github.com/fiedl/wingolfsplattform/wiki/Getting-Started#schritt-8-worker-prozesse).
 
 ```bash
 # bash
 cd ~/rails/wingolfsplattform
-bundle exec foreman start fnordmetric
+bundle exec foreman start
 ```
 
-**Web-Interface-GUI**: http://localhost:4242
-
-**Daten zurücksetzen**: Sollten die metrischen Daten zurückgesetzt werden müssen, ist dies in der Rails-Konsole mit folgendem Kommando zu erreichen. **Vorsicht!** Das löscht die gesamte Redis-Datenbank. Das ist nur bedenklich, falls die Redis-Datenbank auf dem Entwicklungsrechner noch für andere Zwecke verwendet wird.
+**Daten zurücksetzen**: Sollten die Redis-Daten zurückgesetzt werden müssen, ist dies in der Rails-Konsole mit folgendem Kommando zu erreichen. **Vorsicht!** Das löscht die gesamte Redis-Datenbank. Das ist nur bedenklich, falls die Redis-Datenbank auf dem Entwicklungsrechner noch für andere Zwecke verwendet wird.
 
 ```ruby
 # rails console   (bundle exec rails console)
@@ -375,18 +373,18 @@ bundle exec rails console
 # rails console
 user = User.create( first_name: "Your First Name", last_name: "Your Last Name", email: "your.email@example.com", alias: "your.username" )
 user.activate_account
-Group.everyone.admins << user
+user.global_admin = true
 ```
 
 Ein Passwort wird an die angegebene Adresse per E-Mail übermittelt.
 
 #### Trouble Shooting
 
-* Sollte beim Öffnen der Rails-Console ein Fehler bezüglich Readline angezeigt werden 
-("uninitialized constant IRB::ReadlineInputMethod::Readline (NameError)"), 
+* Sollte beim Öffnen der Rails-Console ein Fehler bezüglich Readline angezeigt werden
+("uninitialized constant IRB::ReadlineInputMethod::Readline (NameError)"),
 muss die Ruby-Version erneut installiert werden (oben wurde rb-readline via bundler installiert, da dieses Ruby-Paket im Gemfile vorkommt.): `rbenv install 2.0.0-p247 CONFIGURE_OPTS="--with-readline-dir=/usr/include/readline"`.
 
-* **Manuelles Setzen des Passwortes**: 
+* **Manuelles Setzen des Passwortes**:
 Es ist ein Passwort mit mindestens 8 Zeichen erforderlich.
 
 ```ruby
@@ -402,9 +400,9 @@ account.save
 
 ## Schritt 8: Worker-Prozesse
 
-Die Anwendung verwendet Worker-Prozesse, die im Hintergrund Aufgaben ausführen, etwa E-Mails bearbeiten. 
+Die Anwendung verwendet Worker-Prozesse, die im Hintergrund Aufgaben ausführen, etwa E-Mails bearbeiten.
 
-Die Liste der Hintergrund-Worker-Prozesse befindet sich in der Datei [Procfile](https://github.com/fiedl/wingolfsplattform/blob/master/Procfile) im Repository. Zur Verwaltung der Worker  wird [foreman](http://railscasts.com/episodes/281-foreman) verwendet. 
+Die Liste der Hintergrund-Worker-Prozesse befindet sich in der Datei [Procfile](https://github.com/fiedl/wingolfsplattform/blob/master/Procfile) im Repository. Zur Verwaltung der Worker  wird [foreman](http://railscasts.com/episodes/281-foreman) verwendet.
 
 Um die Worker auf der lokalen Entwicklungsmaschine zu starten bzw. zu stoppen, sind folgende Kommandos möglich:
 
@@ -412,16 +410,16 @@ Um die Worker auf der lokalen Entwicklungsmaschine zu starten bzw. zu stoppen, s
 # bash (auf der Entwicklungsmaschine)
 cd ~/rails/wingolfsplattform
 foreman start  # Worker starten
-foreman stop   # Worker ausschalten
+foreman stop   # Worker ausschalten. Oder: Ctrl+C.
 ```
 
-Auf dem Produktiv-Server erzeugt das Deployment-Skript einen Service `wingolfsplattform-workers`, der die Foreman-Worker in [Procfile](https://github.com/fiedl/wingolfsplattform/blob/master/Procfile) startet. Dieser Service wird seinerseits von [monit](http://mmonit.com/monit/) verwaltet. 
+Auf dem Produktiv-Server erzeugt das Deployment-Skript einen Service `wingolfsplattform-workers`, der die Foreman-Worker in [Procfile](https://github.com/fiedl/wingolfsplattform/blob/master/Procfile) startet. Dieser Service wird seinerseits von [monit](http://mmonit.com/monit/) verwaltet.
 
 ## Schritt 9: Kleine Helferlein
 
 ### `git`-Branch in Shell
 
-Bei der Arbeit in der Shell ist es hilfreich, den aktuellen Git-Branch anzeigen zu lassen. Beispielsweise: 
+Bei der Arbeit in der Shell ist es hilfreich, den aktuellen Git-Branch anzeigen zu lassen. Beispielsweise:
 
 ```bash
 # ~/.bashrc
