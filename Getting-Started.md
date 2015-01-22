@@ -3,6 +3,7 @@ Die vorliegende Anleitung führt durch die Installation der Entwicklungsumgebung
 **Betriebsystem:**
 
   * Aufgrund ihrer aktuellen Popularität geht diese Anleitung exemplarisch von einer frischen Installation der **Linux-Distribution [Ubuntu](http://www.ubuntu.com/)** aus.
+  * [[Tipps für Arch Linux]]
   * [Tipps für Gentoo](Tipps für Gentoo)
   * [Tipps für Mac OS](Tipps für Mac OS)
 
@@ -111,6 +112,7 @@ sudo aptitude -y install mysql-server-5.5 libmysql++-dev libmysqlclient-dev
 ```
 
 **Andere Systeme:**
+* [[Tipps für Arch Linux]]
 * [Tipps für Gentoo](Tipps für Gentoo)
 * [Tipps für Mac OS](Tipps für Mac OS)
 
