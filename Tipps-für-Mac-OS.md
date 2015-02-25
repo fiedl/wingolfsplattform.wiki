@@ -8,15 +8,16 @@
 * Ruby ist in Version 1.8.7 bereits vom System mitgeliefert.
 * [XCode](https://developer.apple.com/xcode/) installieren.
 * In XCode die "Command Line Tools" installieren (unter "Einstellungen", "Downloads").
-* [Homebrew](https://www.ruby-lang.org/de/) installieren:
+* [Homebrew](http://brew.sh) installieren:
+
     ```bash
     ruby -e "$(curl -fsSL https://raw.github.com/mxcl/homebrew/go)"
     ```
 * Mit Hilfe von `brew doctor` alle bestehenden Probleme beheben.
 * Git installieren: `brew install git`. Außerdem ist der [Github-Gui-Client für Mac OS](https://central.github.com/mac/latest) recht gut.
-* Git Completion: `brew install bash-completion`. Dann den Anweisungen folgen, um sie einzubinden.
 * Hilfspakete für die Plattform: `brew install libxml2 icu4c imagemagick pwgen ghostscript` 
-* MySQL: 
+* MySQL:
+
     ```bash
     brew install mysql
     ln -sfv /usr/local/opt/mysql/*.plist ~/Library/LaunchAgents
