@@ -1,1 +1,1 @@
--> [GETTING STARTED](https://github.com/fiedl/wingolfsplattform/wiki/Getting-Started)
+## -> [GETTING STARTED](https://github.com/fiedl/wingolfsplattform/wiki/Getting-Started)
