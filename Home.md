@@ -1,3 +1,1 @@
-Welcome to the wingolfsplattform wiki!
-
--> https://github.com/fiedl/wingolfsplattform/wiki/_pages
+-> [GETTING STARTED](https://github.com/fiedl/wingolfsplattform/wiki/Getting-Started)
