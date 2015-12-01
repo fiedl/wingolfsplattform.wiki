@@ -12,9 +12,9 @@ Um die Ankündigung aufzuheben, einfach ein Leerzeichen als Parameter übergeben
 
 Im Lese-Modus erlaubt die Plattform Lese-Zugriffe, sperrt aber alle Schreib-Zugriffe. Dies ist nützlich, wenn Wartungsskripte umfangreiche Änderungen der Datenbank vornehmen, die nicht durch andere Schreibzugriffe gestört werden dürfen.
 
-Aktivieren: `touch tmp/read_only_mode`
+Aktivieren: `touch tmp/read_only_mode && service unicorn-wingolfsplattform restart`
 
-Deaktivieren: `rm tmp/read_only_mode`
+Deaktivieren: `rm tmp/read_only_mode && service unicorn-wingolfsplattform restart`
 
 ## Wartungsmodus
 
