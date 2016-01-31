@@ -21,3 +21,48 @@ Anleitung: https://github.com/fiedl/wingolfsplattform/pull/58
 ![image](img/Bildschirmfoto 2016-01-31 um 15.09.17 - Veranstaltung von oeffentlichem Interesse.png)
 
 ![image](img/Bildschirmfoto 2016-01-31 um 15.08.40 - Veranstaltung auf wingolf.org.png)
+
+## Blog-Beitrag auf der Wingolfsplattform
+
+Auf der Wingolfsplattform kann ein Blog-Beitrag erstellt werden, am Besten bebildert.
+
+Der Beitrag sollte in eine Rubrik einsortiert werden, z.B. "Geschäftsstelle", "Wingolfsbund", "VAW" oder "Wingolfsseminar". Zusätzlich wird der Beitrag automatisch auch auf der Startseite der Plattform angezeigt.
+
+Ansprechpartner sind die Bundesbrüder von support@wingolf.org.
+
+![image](img/Bildschirmfoto 2016-01-31 um 15.25.31 - Blog-Beitrag.png)
+
+## Exponierte Anzeige auf der Wingolfsplattform
+
+Für besondere Anlässe besteht die Möglichkeit, rechts oben auf der Plattform eine Anzeige zu schalten.
+
+Wendet euch hierzu bitte an die Bundesbrüder von support@wingolf.org.
+
+![image](img/Bildschirmfoto_2015-05-25_um_04.30.56 - Sticky.png)
+
+## Veranstaltung auf der Wingolfsplattform
+
+Amtsträger haben die Möglichkeit, Veranstaltungen in ihren lokalen Gruppe einzutragen.
+Siehe auch: https://github.com/fiedl/wingolfsplattform/pull/58
+
+Darüberhinaus gibt es die Möglichkeit, solche Veranstaltungen in übergeordneten Gruppen, z.B. "Alle Wingolfiten" oder "Alle Aktiven" einzutragen.
+
+Für solche Eintragungen wendet euch bitte an die Bundesbrüder von support@wingolf.org.
+
+![image](img/Bildschirmfoto 2016-01-31 um 15.40.12 - Veranstaltung eintragen.png)
+
+## E-Mail-Verteiler
+
+Wir haben E-Mail-Verteiler für:
+
+* alle Wingolfiten
+* alle Aktiven
+* alle Philister
+* alle Amtsträger
+* etc.
+
+Leider gab es einige Missbrauchssälle, sodass diese Verteiler nun nurnoch von Bundesamtsträgern angeschrieben werden können.
+
+Wendet euch einfach an den Ansprechpartner eurer Wahl, z.B. den Geschäftsführer oder die Bundeschargierten. Im Zweifel können euch auch die Bundesbrüder von support@wingolf.org weiterhelfen.
+
+![image](img/Bildschirmfoto 2016-01-31 um 15.38.33 - E-Mail-Verteiler-Nachricht.png)
