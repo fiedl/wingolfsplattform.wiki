@@ -10,15 +10,14 @@ Für Veranstaltungen, die auch für Nicht-Wingolfiten von Interesse sind oder au
 
 Ansprechpartner ist der Webmaster, Philister Harloff, zu erreichen über support@wingolf.org.
 
-![image](img/Bildschirmfoto 2016-01-31 um 15.09.17 - Veranstaltung von öffentlichem Interesse.png)
+![image](img/Bildschirmfoto 2016-01-31 um 15.08.40 - Anzeige auf wingolf.org.png)
 
 ## Veranstaltung auf wingolf.org
 
 Um eine Veranstaltung im Veranstaltungskalender auf der Bundeshomepage https://wingolf.org einzutragen, muss für eine beliebige Veranstaltung auf der Wingolfsplattform lediglich der Schalter "Auf öffentlicher Homepage veröffentlichen (wingolf.org)" aktiviert werden.
 
-![image](img/Bildschirmfoto 2016-01-31 um 15.09.17 - Veranstaltung von öffentlichem Interesse.png)
-
-![image](img/Bildschirmfoto 2016-01-31 um 15.08.40 - Anzeige auf wingolf.org.png)
-
 Anleitung: https://github.com/fiedl/wingolfsplattform/pull/58
 
+![image](img/Bildschirmfoto 2016-01-31 um 15.09.17 - Veranstaltung von oeffentlichem Interesse.png)
+
+![image](img/Bildschirmfoto 2016-01-31 um 15.08.40 - Veranstaltung auf wingolf.org.png)
