@@ -61,7 +61,7 @@ Wir haben E-Mail-Verteiler für:
 * alle Amtsträger
 * etc.
 
-Leider gab es einige Missbrauchssälle, sodass diese Verteiler nun nurnoch von Bundesamtsträgern angeschrieben werden können.
+Leider gab es einige Missbrauchsfälle, sodass diese Verteiler nun nur noch von Bundesamtsträgern angeschrieben werden können.
 
 Wendet euch einfach an den Ansprechpartner eurer Wahl, z.B. den Geschäftsführer oder die Bundeschargierten. Im Zweifel können euch auch die Bundesbrüder von support@wingolf.org weiterhelfen.
 
