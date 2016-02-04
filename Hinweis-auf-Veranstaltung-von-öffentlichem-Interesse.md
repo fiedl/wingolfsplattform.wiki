@@ -42,14 +42,17 @@ Wendet euch hierzu bitte an die Bundesbrüder von support@wingolf.org.
 
 ## Veranstaltung auf der Wingolfsplattform
 
-Amtsträger haben die Möglichkeit, Veranstaltungen in ihren lokalen Gruppe einzutragen.
-Siehe auch: https://github.com/fiedl/wingolfsplattform/pull/58
+Amtsträger haben die Möglichkeit, Veranstaltungen selbst in ihre lokalen Gruppen (Verbindung, Aktivitas, Philisterschaft, BV, ...) einzutragen. Siehe auch: https://github.com/fiedl/wingolfsplattform/pull/58
 
-Darüberhinaus gibt es die Möglichkeit, solche Veranstaltungen in übergeordneten Gruppen, z.B. "Alle Wingolfiten" oder "Alle Aktiven" einzutragen.
+Darüberhinaus gibt es aber die Möglichkeit, Veranstaltungen in übergeordnete Gruppen, z.B. "**Alle Wingolfiten**" oder "**Alle Aktiven**" einzutragen.
 
 Für solche Eintragungen wendet euch bitte an die Bundesbrüder von support@wingolf.org.
 
 ![image](img/Bildschirmfoto 2016-01-31 um 15.40.12 - Veranstaltung eintragen.png)
+
+Die Veranstaltungen werden übrigens nicht nur im Veranstaltungskalender auf der Plattform angezeigt, sondern übertragen sich, wenn eine Veranstaltung für einen relevant ist, automatisch auf die elektrischen Kalender auf Rechner und Smartphone, wenn man den Plattform-Kalender abonniert hat.
+
+![image](https://cloud.githubusercontent.com/assets/1679688/4776046/299d9ab2-5bbe-11e4-96cb-20c6ba60bc6c.png)
 
 ## E-Mail-Verteiler
 
