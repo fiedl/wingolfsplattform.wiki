@@ -30,7 +30,7 @@ Der Beitrag sollte in eine Rubrik einsortiert werden, z.B. "Geschäftsstelle", "
 
 Ansprechpartner sind die Bundesbrüder von support@wingolf.org.
 
-![image](img/Bildschirmfoto 2016-01-31 um 15.25.31 - Blog-Beitrag.png)
+![image](img/Bildschirmfoto 2016-02-04 um 11.30.21 - Blog-Beitrag.png)
 
 ## Exponierte Anzeige auf der Wingolfsplattform
 
