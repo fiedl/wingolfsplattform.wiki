@@ -1,4 +1,4 @@
-Du möchtest die Brüder aus dem Bund oder die Außenwelt auf Stiftungsfest, ein Seminar, einen Segeltörn oder eine andere Angelegenheit informieren? Auf Veranstaltungen von öffentlichem Interesse kann auf verschiedene Arten hingewiesen werden. Diese Seite gibt eine Übersicht über Verfahren und Ansprechpartner.
+Du möchtest die Brüder aus dem Bund oder die Außenwelt auf euer Stiftungsfest, ein Seminar, einen Segeltörn oder eine andere Angelegenheit aufmerksam machen? Auf Veranstaltungen von öffentlichem Interesse kann auf verschiedene Arten hingewiesen werden. Diese Seite gibt eine Übersicht über Verfahren und Ansprechpartner.
 
 **Wichtiger Hinweis zu Hilfegesuchen:** Bitte bei Zuschriften an unser Ticket-System support@wingolf.org keine "Sammel-Bestellungen" aufgeben, sondern für jeden Einzelvorgang eine separate E-Mail absetzen, sodass die Einzelvorgänge von verschiedenen Mitarbeitern getrennt bearbeitet werden können. Danke!
 
