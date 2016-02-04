@@ -69,3 +69,9 @@ Leider gab es einige Missbrauchsfälle, sodass diese Verteiler nun nur noch von 
 Wendet euch einfach an den Ansprechpartner eurer Wahl, z.B. den Geschäftsführer oder die Bundeschargierten. Im Zweifel können euch auch die Bundesbrüder von support@wingolf.org weiterhelfen.
 
 ![image](img/Bildschirmfoto 2016-01-31 um 15.38.33 - E-Mail-Verteiler-Nachricht.png)
+
+## Los geht's!
+
+Sowohl interne Plattform als auch die öffentlichen Homepages leben von ihrer Aktualität. Tragt also fleißig Veranstaltungen ein.
+
+Übrigens: Veranstaltungshinweise machen sich besonders gut, wenn man auch entsprechende Bilder beifügt. Veranstaltungsbilder können vor Veranstaltungsbeginn (dann eben ein Bild vom letzten Jahr!) und nach Veranstaltungsbeginn von jedem Teilnehmer hochgeladen werden.
