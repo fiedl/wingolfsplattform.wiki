@@ -20,7 +20,7 @@ Diese Seite beschreibt wie man anstatt mit einer Umgebung aus Dockercontainer er
 
 Erstellt wurde dieses Tutorial mit folgenden Versionen
 
-docker version
+``docker version
 Client:
  Version:      1.11.2
  API version:  1.23
@@ -66,10 +66,10 @@ dann
 
 
 Zeigt alle aktiven Docker Maschinen an
-   docker-machine ls 
+    docker-machine ls 
 
 Damit löscht man eine Maschine !!! ggf. Datenverlust !!!
-   docker-machine rm {MASCHINENNAME bzw. ID}
+    docker-machine rm {MASCHINENNAME bzw. ID}
 
 Damit legt man eine neue default Umgebung and
     docker-machine create --driver virtual box default
@@ -79,10 +79,10 @@ Damit legt man eine neue default Umgebung and
 Damit der docker Client mit dem Host (hier: default) kommunizieren kann, müssen Variablen übergeben werden.
 
 Auslesen
-   docker-machine env
+    docker-machine env
 
 Bzw. direkt an Shell übergeben:
-  eval $(docker-machine env)
+    eval $(docker-machine env)
 
 # Schritt 3: docker-compose
 
@@ -90,26 +90,26 @@ Wir nutzen docker-compose (formals fig) um unsere Dockerentwicklungsumgebung zu 
 
 Im folgenden Bild werden die einzelnen *Komponenten*, deren [Funktion] und deren (Definitionsquelle), sowie ports und shares dargestellt. Eine richtige Konvention für "Docker Architekten" ist mir leider nicht bekannt. 
 
-  +-------------------port:3000--------------------------------------------------------------------------+
-  | [application]                                                                                        |                                               
-  | *web*                                                                                                |
-  | (Dockerfile_web)                                                                                     |
-  +-port: 3000 /box----------+. . . /usr/src/app. . ++-----port:6379------+-port: 3306-------------------+
-  | [ruby gems]              |   File Share         || [db host / cache]  | [db host / persistence]      |
-  | ruby_base                |                      || redis              | db                           |
-  | cacheing gems in /box    |                      || (image:redis       | (image:library/mysql:5.6.22))|
-  | Dockerfile_ruby_base)    |                      || (image:redis       | (image:library/mysql:5.6.22))|
-  +--------------------------|                      |+--------------------+------------------------------+
-  | [volume share]           |                      |
-  | (box)                    |                      |
-  | (image:busybox)          |                      |
-  +--------------------------+. . . . . . . . . . . +----------------------------------------------------+
-  |  [DOCKER (Machine) PHYSICAL HOST SYSTEM]                                                             |
-  |      HOST ..{your local filesystem}/wingolfsplatform/     is mounted as /usr/src/app in web          |                     
-  +------------------------------------------------------------------------------------------------------+
+    +-------------------port:3000--------------------------------------------------------------------------+
+    | [application]                                                                                        |                                               
+    | *web*                                                                                                |
+    | (Dockerfile_web)                                                                                     |
+    +-port: 3000 /box----------+. . . /usr/src/app. . ++-----port:6379------+-port: 3306-------------------+
+    | [ruby gems]              |   File Share         || [db host / cache]  | [db host / persistence]      |
+    | ruby_base                |                      || redis              | db                           |
+    | cacheing gems in /box    |                      || (image:redis       | (image:library/mysql:5.6.22))|
+    | Dockerfile_ruby_base)    |                      || (image:redis       |                              |
+    +--------------------------|                      ||                    |                              |
+    | [volume share]           |                      ||                    |                              |
+    | (box)                    |                      ||                    |                              |
+    | (image:busybox)          |                      ||                    |                              |
+    +--------------------------+. . . . . . . . . . . +---------------------+------------------------------+
+    |  [DOCKER (Machine) PHYSICAL HOST SYSTEM]                                                             |
+    |      HOST ..{your local filesystem}/wingolfsplatform/     is mounted as /usr/src/app in web          |                     
+    +------------------------------------------------------------------------------------------------------+
+  
 
 ... to be continued
-
 
 
 
