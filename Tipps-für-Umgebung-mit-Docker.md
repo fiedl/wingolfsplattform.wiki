@@ -14,7 +14,7 @@ Diese Seite beschreibt wie man mit einer Umgebung aus Hockercontainern erste Sch
 - Betriebssystemabhängige Tutorials können weitestgehend vermieden werden
 - Längerfristig ggf. Eclipse Che nutzbar.
 
-* Nachteil:*
+*Nachteil:*
 
 - Der Entwickler muß ein Verständnis für Docker haben - imho. in Zeiten von DevOps sollt das für einen Entwickler eine Selbstverständlichkeit werden.
 - tbd.
