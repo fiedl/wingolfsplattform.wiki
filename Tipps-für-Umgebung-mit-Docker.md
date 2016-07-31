@@ -1,0 +1,117 @@
+# Status dieser Seite : DRAFT in Progress
+***
+
+# Ziel
+
+Diese Seite beschreibt wie man anstatt mit einer Umgebung aus Dockercontainer erste Schritte wagen kann.
+
+*Vorteil:*
+- Der Entwickler benötigt keine lokalen Konfigurationen außer Docker. 
+- Sämtliche Abhängigkeiten zu MySQL, Ruby oder Redis sind gekapselt in Container, die lokale Arbeitsumgebung wird nicht kompromitiert. 
+- Eine Dockerumgebung ist - wenn richtig aufgesetzt - näher am Produktionssystem. 
+- Erste Schritte sind, wenn man mit docker vertraut ist , schnell möglich.
+- Betriebssystemabhängige Tutorial können weitestgehend vermieden werden
+
+*Nachteil:*
+- Der Entwickler muß ein Verständnis für Docker haben - in Zeiten von DevOps sollt das für einen Entwickler eine Selbstverständlichkeit sein.
+- tbd.
+
+# Voraussetzungen
+
+Erstellt wurde dieses Tutorial mit folgenden Versionen
+
+docker version
+Client:
+ Version:      1.11.2
+ API version:  1.23
+
+docker-machine version
+docker-machine version 0.7.0, build a650a40
+
+docker-compose version
+docker-compose version 1.7.1, build 0a9ab35
+docker-py version: 1.8.1
+
+In diesem Tutorial wird davon ausgegangen, dass die Docker Toolbox https://docs.docker.com/toolbox/overview/ bekannt ist, man die die Begriffe docker, virtuellen Maschinen, docker-compose und docker-machine voneinander abgrenzen kann, vgl. hierzu https://docs.docker.com. 
+
+Linuxnutzer sollten verstehen, warum Sie keine docker-machine benötigten
+
+Bevor man beginnt, sollte man eine Dockerumgebung aufgesetzt habe,  Hello World Tutorials kennen.
+Das Konzept des Container linkings sollte vertraut sein.
+https://docs.docker.com/engine/getstarted/
+
+Wenn man als Host System kein aktuelles lxc OS hat, d.h. ein z.B kein Linux welches LXC unterstützt https://help.ubuntu.com/lts/serverguide/lxc.html , benötigt man einen Linux-Host. Für Mac und Windows ist dies aktuell docker-machine. Früher nutzte man hier boot2docker bzw. innerhalb von virtuellen Maschinen , die ggf. z.B. mit Vagrant verwaltet wurde, ein Linux System. docker-machine ist eine Tool das docker-spezfisch eine VirtualBox VM einrichtet die "Default" VM.
+
+Sämtliche hier erläuterten Schritte , bis auf Schritt 0 natürlich,  befinden sich in beschriebener Reihenfolge kompakt auch im Makefile
+
+# Schritt 0 : Checkout
+
+Bevor man beginnt muß man die Wingolfsplatform natürlich auschecken
+
+  git clone git@github.com:fiedl/wingolfsplattform.git
+
+dann
+
+  git checkout fs/dockerized-devenv
+
+# Schritt 1 : docker-machine-[start|stop|restart]
+
+  docker-machine start default
+  docker-machine stop  default
+  docker-machine restart default
+
+[Start | Stop || restart] die bei Installation der Docker-Toolbox standardmäßig angelegten Docker Host Umgebung mit dem Namen Default.
+
+## Bei Problemen 
+
+
+Zeigt alle aktiven Docker Maschinen an
+   docker-machine ls 
+
+Damit löscht man eine Maschine !!! ggf. Datenverlust !!!
+   docker-machine rm {MASCHINENNAME bzw. ID}
+
+Damit legt man eine neue default Umgebung and
+    docker-machine create --driver virtual box default
+
+# Schritt 2: docker-setup-env 
+
+Damit der docker Client mit dem Host (hier: default) kommunizieren kann, müssen Variablen übergeben werden.
+
+Auslesen
+   docker-machine env
+
+Bzw. direkt an Shell übergeben:
+  eval $(docker-machine env)
+
+# Schritt 3: docker-compose
+
+Wir nutzen docker-compose (formals fig) um unsere Dockerentwicklungsumgebung zu verwalten. Hierzu studiere man die docker-compose.yml.
+
+Im folgenden Bild werden die einzelnen *Komponenten*, deren [Funktion] und deren (Definitionsquelle), sowie ports und shares dargestellt. Eine richtige Konvention für "Docker Architekten" ist mir leider nicht bekannt. 
+
+  +-------------------port:3000--------------------------------------------------------------------------+
+  | [application]                                                                                        |                                               
+  | *web*                                                                                                |
+  | (Dockerfile_web)                                                                                     |
+  +-port: 3000 /box----------+. . . /usr/src/app. . ++-----port:6379------+-port: 3306-------------------+
+  | [ruby gems]              |   File Share         || [db host / cache]  | [db host / persistence]      |
+  | ruby_base                |                      || redis              | db                           |
+  | cacheing gems in /box    |                      || (image:redis       | (image:library/mysql:5.6.22))|
+  | Dockerfile_ruby_base)    |                      || (image:redis       | (image:library/mysql:5.6.22))|
+  +--------------------------|                      |+--------------------+------------------------------+
+  | [volume share]           |                      |
+  | (box)                    |                      |
+  | (image:busybox)          |                      |
+  +--------------------------+. . . . . . . . . . . +----------------------------------------------------+
+  |  [DOCKER (Machine) PHYSICAL HOST SYSTEM]                                                             |
+  |      HOST ..{your local filesystem}/wingolfsplatform/     is mounted as /usr/src/app in web          |                     
+  +------------------------------------------------------------------------------------------------------+
+
+... to be continued
+
+
+
+
+
+
