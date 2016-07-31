@@ -3,7 +3,7 @@
 
 # Ziel
 
-Diese Seite beschreibt wie man mit einer Umgebung aus Hockercontainern erste Schritte wagen kann.
+Diese Seite beschreibt wie man mit einer Umgebung aus Dockercontainern erste Schritte wagen kann.
 
 *Vorteil:*
 
