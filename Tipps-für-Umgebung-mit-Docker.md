@@ -100,22 +100,21 @@ Im folgenden Bild werden die einzelnen *Komponenten*, deren [Funktion] und deren
     | [application]                                                                                        |                                               
     | *web*                                                                                                |
     | (Dockerfile_web)                                                                                     |
-    +-port: 3000 /box----------+. . . /usr/src/app. . ++-----port:6379------+-port: 3306-------------------+
+    +-port: 3000 /box----------+...../usr/src/app.....++-----port:6379------+-port: 3306-------------------+
     | [ruby gems]              |   File Share         || [db host / cache]  | [db host / persistence]      |
     | ruby_base                |                      || redis              | db                           |
-    | cacheing gems in /box    |                      || (image:redis       | (image:library/mysql:5.6.22))|
-    | Dockerfile_ruby_base)    |                      || (image:redis       |                              |
-    +--------------------------|                      ||                    |                              |
+    | cacheing gems in /box    |                      || (image:redis)      | (image:library/mysql:5.6.22) |
+    | Dockerfile_ruby_base)    |                      ||                    |                              |
+    +--------------------------+                      ||                    |                              |
     | [volume share]           |                      ||                    |                              |
     | (box)                    |                      ||                    |                              |
     | (image:busybox)          |                      ||                    |                              |
-    +--------------------------+. . . . . . . . . . . +---------------------+------------------------------+
+    +--------------------------+../wingolfsplatform/..++--------------------+------------------------------+
     |  [DOCKER (Machine) PHYSICAL HOST SYSTEM]                                                             |
     |      HOST ..{your local filesystem}/wingolfsplatform/     is mounted as /usr/src/app in web          |                     
     +------------------------------------------------------------------------------------------------------+
   
 
 ... to be continued
-
 
 
