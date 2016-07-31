@@ -6,6 +6,7 @@ Die vorliegende Anleitung führt durch die Installation der Entwicklungsumgebung
   * [[Tipps für Arch Linux]]
   * [Tipps für Gentoo](Tipps für Gentoo)
   * [Tipps für Mac OS](Tipps für Mac OS)
+  * [Tipps für Umgebung mit Docker](Tipps für Umgebung mit Docker)
 
 
 ## Schritt 1: Einführende Literatur
