@@ -3,44 +3,45 @@
 
 # Ziel
 
-Diese Seite beschreibt wie man anstatt mit einer Umgebung aus Dockercontainer erste Schritte wagen kann.
+Diese Seite beschreibt wie man mit einer Umgebung aus Hockercontainern erste Schritte wagen kann.
 
 *Vorteil:*
-- Der Entwickler benötigt keine lokalen Konfigurationen außer Docker. 
+- Der Entwickler benötigt keine lokalen Konfigurationen außer Docker, git und ggf. ssh.
 - Sämtliche Abhängigkeiten zu MySQL, Ruby oder Redis sind gekapselt in Container, die lokale Arbeitsumgebung wird nicht kompromitiert. 
 - Eine Dockerumgebung ist - wenn richtig aufgesetzt - näher am Produktionssystem. 
 - Erste Schritte sind, wenn man mit docker vertraut ist , schnell möglich.
-- Betriebssystemabhängige Tutorial können weitestgehend vermieden werden
+- Betriebssystemabhängige Tutorials können weitestgehend vermieden werden
+- Längerfristig ggf. Eclipse Che nutzbar.
 
-*Nachteil:*
-- Der Entwickler muß ein Verständnis für Docker haben - in Zeiten von DevOps sollt das für einen Entwickler eine Selbstverständlichkeit sein.
+* Nachteil: *
+- Der Entwickler muß ein Verständnis für Docker haben - imho. in Zeiten von DevOps sollt das für einen Entwickler eine Selbstverständlichkeit werden.
 - tbd.
 
 # Voraussetzungen
 
 Erstellt wurde dieses Tutorial mit folgenden Versionen
 
-``docker version
-Client:
- Version:      1.11.2
- API version:  1.23
+    >docker version
+    Client:
+     Version:      1.11.2
+     API version:  1.23
 
-docker-machine version
-docker-machine version 0.7.0, build a650a40
+    >docker-machine version
+    docker-machine version 0.7.0, build a650a40
 
-docker-compose version
-docker-compose version 1.7.1, build 0a9ab35
-docker-py version: 1.8.1
+    >docker-compose version
+     docker-compose version 1.7.1, build 0a9ab35
+     docker-py version: 1.8.1
 
-In diesem Tutorial wird davon ausgegangen, dass die Docker Toolbox https://docs.docker.com/toolbox/overview/ bekannt ist, man die die Begriffe docker, virtuellen Maschinen, docker-compose und docker-machine voneinander abgrenzen kann, vgl. hierzu https://docs.docker.com. 
+In diesem Tutorial wird davon ausgegangen, dass die Docker Toolbox <https://docs.docker.com/toolbox/overview/> bekannt ist, man die die Begriffe _docker_, _virtuellen Maschine_, _docker-compose_ und _docker-machine_ voneinander abgrenzen kann, vgl. hierzu <https://docs.docker.com>. 
 
-Linuxnutzer sollten verstehen, warum Sie keine docker-machine benötigten
+Linuxnutzer sollten verstehen, warum Sie keine docker-machine benötigte
 
 Bevor man beginnt, sollte man eine Dockerumgebung aufgesetzt habe,  Hello World Tutorials kennen.
-Das Konzept des Container linkings sollte vertraut sein.
-https://docs.docker.com/engine/getstarted/
+Das Konzept des Container linkings, und shares sollte vertraut sein.
+<https://docs.docker.com/engine/getstarted/>
 
-Wenn man als Host System kein aktuelles lxc OS hat, d.h. ein z.B kein Linux welches LXC unterstützt https://help.ubuntu.com/lts/serverguide/lxc.html , benötigt man einen Linux-Host. Für Mac und Windows ist dies aktuell docker-machine. Früher nutzte man hier boot2docker bzw. innerhalb von virtuellen Maschinen , die ggf. z.B. mit Vagrant verwaltet wurde, ein Linux System. docker-machine ist eine Tool das docker-spezfisch eine VirtualBox VM einrichtet die "Default" VM.
+Wenn man als Host System kein aktuelles lxc OS hat, d.h. ein z.B kein Linux welches LXC unterstützt <https://help.ubuntu.com/lts/serverguide/lxc.html> , benötigt man einen Linux-Host. Für Mac und Windows ist dies aktuell docker-machine. Früher nutzte man hier boot2docker bzw. innerhalb von virtuellen Maschinen , die ggf. z.B. mit Vagrant verwaltet wurde, ein Linux System. docker-machine ist eine Tool das docker-spezfisch eine VirtualBox VM einrichtet die "Default" VM.
 
 Sämtliche hier erläuterten Schritte , bis auf Schritt 0 natürlich,  befinden sich in beschriebener Reihenfolge kompakt auch im Makefile
 
@@ -48,19 +49,19 @@ Sämtliche hier erläuterten Schritte , bis auf Schritt 0 natürlich,  befinden 
 
 Bevor man beginnt muß man die Wingolfsplatform natürlich auschecken
 
-  git clone git@github.com:fiedl/wingolfsplattform.git
+    git clone git@github.com:fiedl/wingolfsplattform.git
 
 dann
 
-  git checkout fs/dockerized-devenv
+    git checkout fs/dockerized-devenv
 
 # Schritt 1 : docker-machine-[start|stop|restart]
 
-  docker-machine start default
-  docker-machine stop  default
-  docker-machine restart default
+    docker-machine start default
+    docker-machine stop  default
+    docker-machine restart default
 
-[Start | Stop || restart] die bei Installation der Docker-Toolbox standardmäßig angelegten Docker Host Umgebung mit dem Namen Default.
+[Start | Stop | restart] die bei Installation der Docker-Toolbox standardmäßig angelegten Docker Host Umgebung mit dem Namen Default.
 
 ## Bei Problemen 
 
@@ -88,7 +89,7 @@ Bzw. direkt an Shell übergeben:
 
 Wir nutzen docker-compose (formals fig) um unsere Dockerentwicklungsumgebung zu verwalten. Hierzu studiere man die docker-compose.yml.
 
-Im folgenden Bild werden die einzelnen *Komponenten*, deren [Funktion] und deren (Definitionsquelle), sowie ports und shares dargestellt. Eine richtige Konvention für "Docker Architekten" ist mir leider nicht bekannt. 
+Im folgenden Bild werden die einzelnen *Komponenten*, deren [Funktion] und deren (Definitionsquelle), sowie ports und shares dargestellt. Eine richtige Konvention für so eine Docker Architektur ist mir leider nicht bekannt. 
 
     +-------------------port:3000--------------------------------------------------------------------------+
     | [application]                                                                                        |                                               
@@ -110,8 +111,6 @@ Im folgenden Bild werden die einzelnen *Komponenten*, deren [Funktion] und deren
   
 
 ... to be continued
-
-
 
 
 
