@@ -60,7 +60,7 @@ dann
 # Schritt 1 : docker-machine-[start|stop|restart]
 
     docker-machine start default
-    docker-machine stop  default
+    docker-machine stop default
     docker-machine restart default
 
 [Start | Stop | restart] die bei Installation der Docker-Toolbox standardmäßig angelegten Docker Host Umgebung mit dem Namen Default.
