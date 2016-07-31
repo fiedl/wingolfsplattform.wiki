@@ -6,6 +6,7 @@
 Diese Seite beschreibt wie man mit einer Umgebung aus Hockercontainern erste Schritte wagen kann.
 
 *Vorteil:*
+
 - Der Entwickler benötigt keine lokalen Konfigurationen außer Docker, git und ggf. ssh.
 - Sämtliche Abhängigkeiten zu MySQL, Ruby oder Redis sind gekapselt in Container, die lokale Arbeitsumgebung wird nicht kompromitiert. 
 - Eine Dockerumgebung ist - wenn richtig aufgesetzt - näher am Produktionssystem. 
@@ -13,7 +14,8 @@ Diese Seite beschreibt wie man mit einer Umgebung aus Hockercontainern erste Sch
 - Betriebssystemabhängige Tutorials können weitestgehend vermieden werden
 - Längerfristig ggf. Eclipse Che nutzbar.
 
-* Nachteil: *
+* Nachteil:*
+
 - Der Entwickler muß ein Verständnis für Docker haben - imho. in Zeiten von DevOps sollt das für einen Entwickler eine Selbstverständlichkeit werden.
 - tbd.
 
