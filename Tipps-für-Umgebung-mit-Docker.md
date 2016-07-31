@@ -69,12 +69,15 @@ dann
 
 
 Zeigt alle aktiven Docker Maschinen an
+
     docker-machine ls 
 
 Damit löscht man eine Maschine !!! ggf. Datenverlust !!!
+
     docker-machine rm {MASCHINENNAME bzw. ID}
 
 Damit legt man eine neue default Umgebung and
+
     docker-machine create --driver virtual box default
 
 # Schritt 2: docker-setup-env 
