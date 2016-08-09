@@ -57,16 +57,15 @@ dann
 
     git checkout fs/dockerized-devenv
 
-# Schritt 1 : docker-machine-[start|stop|restart]
+# Schritt 1 : docker-machine-[start|stop|restart] 
 
-    docker-machine start default
-    docker-machine stop default
-    docker-machine restart default
+    docker-machine start default   (MAKEFILE:make dockerup)
+    docker-machine stop default    (MAKEFILE:make dockerdown)
+    docker-machine restart default (MAKEFILE:make dockerrestart)
 
 [Start | Stop | restart] die bei Installation der Docker-Toolbox standardmäßig angelegten Docker Host Umgebung mit dem Namen Default.
 
 ## Bei Problemen 
-
 
 Zeigt alle aktiven Docker Maschinen an
 
@@ -85,10 +84,10 @@ Damit legt man eine neue default Umgebung and
 Damit der docker Client mit dem Host (hier: default) kommunizieren kann, müssen Variablen übergeben werden.
 
 Auslesen
-    docker-machine env
+    docker-machine env  
 
-Bzw. direkt an Shell übergeben:
-    eval $(docker-machine env)
+Bzw. direkt an AKTUELLE Shell übergeben:
+    eval $(docker-machine env)   (MAKEFILE:dockerup)
 
 # Schritt 3: docker-compose
 
@@ -115,6 +114,55 @@ Im folgenden Bild werden die einzelnen *Komponenten*, deren [Funktion] und deren
     +------------------------------------------------------------------------------------------------------+
   
 
-... to be continued
+
+## Schritt 3.1: setup (MAKEFILE:make setup)
+
+Die einzelnen Containerimages werden wie folgt gebaut.
+
+        docker-compose build box
+        docker-compose build ruby_base
+        docker-compose build web
+
+Vom Ergebnis her:
+
+    wingolfsplattform USER$ docker images
+    REPOSITORY                    TAG                 IMAGE ID            CREATED             SIZE
+    wingolfsplattform_web         latest              9adb2a566081        7 seconds ago       1.37 GB
+    wingolfsplattform_ruby_base   latest              509ed71da40d        16 seconds ago      1.343 GB
+    ruby                          2.3.1               7b66156f376c        7 days ago          730.8 MB
+
+## Schritt 3.2: Initial Run (MAKEFILE:make setup)
+
+Nach ausführen von ''make init'' haben wir folgende Images.
+
+    wingolfsplattform USER$ docker images
+    REPOSITORY                    TAG                 IMAGE ID            CREATED             SIZE
+    wingolfsplattform_web         latest              9adb2a566081        4 minutes ago       1.37 GB
+    wingolfsplattform_ruby_base   latest              509ed71da40d        4 minutes ago       1.343 GB
+    redis                         latest              e5181bd07b8e        5 days ago          185 MB
+    ruby                          2.3.1               7b66156f376c        7 days ago          730.8 MB
+    mysql                         5.6.22              c8973bcead14        18 months ago       282.7 MB
+
+Außerdem wurde die Datenbank initialisiert.
+
+# Schritt 4: Testing
+
+Ausführen smoke Tests (In Entwicklung / Abstimmung)
+        Todo: docker-compose run web rake smoke:db
+        Todo: docker-compose run web rake smoke:redis
+        Todo: docker-compose run web rake smoke:mail
+        Todo: docker-compose run web rake smoke:shares
+        Todo: docker-compose run web rake smoke:apis:{One "ping Test" for each API Provider}
+     
+Ausführen aller lokalen Tests   
+        docker-compose run web rake (MAKEFILE: make web_test)
+
+# Todo: Schritt 5: Coding Cycle with Docker
+
+## Schritt 5.1: Think 
+## Schritt 5.2: Test
+## Schritt 5.3: Write and Debug
+## Schritt 5.4: Iterate
+
 
 
