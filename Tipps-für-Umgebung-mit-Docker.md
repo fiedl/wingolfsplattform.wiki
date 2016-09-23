@@ -37,13 +37,13 @@ Erstellt wurde dieses Tutorial mit folgenden Versionen
 
 In diesem Tutorial wird davon ausgegangen, dass die Docker Toolbox <https://docs.docker.com/toolbox/overview/> bekannt ist, man die die Begriffe _docker_, _virtuellen Maschine_, _docker-compose_ und _docker-machine_ voneinander abgrenzen kann, vgl. hierzu <https://docs.docker.com>. 
 
-Linuxnutzer sollten verstehen, warum Sie keine docker-machine benötigte
+Linuxnutzer sollten verstehen, warum Sie keine docker-machine benötigten.
 
 Bevor man beginnt, sollte man eine Dockerumgebung aufgesetzt habe,  Hello World Tutorials kennen.
-Das Konzept des Container linkings, und shares sollte vertraut sein.
+Das Konzept des Container linkings und shares sollte vertraut sein.
 <https://docs.docker.com/engine/getstarted/>
 
-Wenn man als Host System kein aktuelles lxc OS hat, d.h. ein z.B kein Linux welches LXC unterstützt <https://help.ubuntu.com/lts/serverguide/lxc.html> , benötigt man einen Linux-Host. Für Mac und Windows ist dies aktuell docker-machine. Früher nutzte man hier boot2docker bzw. innerhalb von virtuellen Maschinen , die ggf. z.B. mit Vagrant verwaltet wurde, ein Linux System. docker-machine ist eine Tool das docker-spezfisch eine VirtualBox VM einrichtet die "Default" VM.
+Wenn man als Host System kein aktuelles LXC OS hat, d.h. ein z.B kein Linux welches LXC unterstützt <https://help.ubuntu.com/lts/serverguide/lxc.html> , benötigt man einen Linux-Host. Für Mac und Windows ist dies aktuell docker-machine. Früher nutzte man hier boot2docker bzw. innerhalb von virtuellen Maschinen , die ggf. z.B. mit Vagrant verwaltet wurde, ein Linux System. docker-machine ist eine Tool das docker-spezfisch eine VirtualBox VM einrichtet die "Default" VM.
 
 Sämtliche hier erläuterten Schritte , bis auf Schritt 0 natürlich,  befinden sich in beschriebener Reihenfolge kompakt auch im Makefile
 
@@ -84,9 +84,11 @@ Damit legt man eine neue default Umgebung and
 Damit der docker Client mit dem Host (hier: default) kommunizieren kann, müssen Variablen übergeben werden.
 
 Auslesen
+
     docker-machine env  
 
 Bzw. direkt an AKTUELLE Shell übergeben:
+
     eval $(docker-machine env)   (MAKEFILE:dockerup)
 
 # Schritt 3: docker-compose
