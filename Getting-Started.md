@@ -4,9 +4,9 @@ Die vorliegende Anleitung führt durch die Installation der Entwicklungsumgebung
 
   * Aufgrund ihrer aktuellen Popularität geht diese Anleitung exemplarisch von einer frischen Installation der **Linux-Distribution [Ubuntu](http://www.ubuntu.com/)** aus.
   * [[Tipps für Arch Linux]]
-  * [Tipps für Gentoo](Tipps für Gentoo)
-  * [Tipps für Mac OS](Tipps für Mac OS)
-  * [Tipps für Umgebung mit Docker](Tipps für Umgebung mit Docker)
+  * [[Tipps für Gentoo]]
+  * [[Tipps für Mac OS]]
+  * [[Tipps für Umgebung mit Docker]]
 
 
 ## Schritt 1: Einführende Literatur
@@ -88,34 +88,41 @@ Der so erzeugte Schlüssel kann mit `cat .ssh/id_rsa.pub` angezeigt werden. Der 
 mkdir ~/rails
 cd ~/rails
 git clone git@github.com:fiedl/wingolfsplattform.git
+git clone git@github.com:fiedl/your_platform.git
 ```
 
-Damit wird das Repository in das lokale Verzeichnis `~/rails/wingolfsplattform` kopiert.
+Damit wird das Code-Repository der Wingolfsplattform in das lokale Verzeichnis `~/rails/wingolfsplattform` kopiert. Die YourPlatform-Engine, die den Großteil des Codes enthält, wird nach `~/rails/your_platform` geklont.
 
-
-## Schritt 3: Hilfspakete installieren
-
-Um die Applikation lokal auszuführen, wird eine Reihe von Hilfspaketen benötigt:
-
-```
-libruby1.9.1 libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail mysql-server-5.5 libmysql++-dev libmysqlclient-dev
-```
-
-Unter **Ubuntu** beispielsweise können diese mit `apt-get install` installiert werden.
+Damit die lokale Entwicklungsversion der Wingolfsplattform weiß, dass sie auch den lokalen Quellcode von YourPlatform verwenden soll:
 
 ```bash
 # bash
-sudo apt-get install aptitude
-sudo aptitude -y install libruby1.9.1 libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev imagemagick libmagick-dev libmagickwand-dev pwgen sendmail
-sudo aptitude remove graphicsmagick-libmagick-dev-compat
-sudo aptitude install libmagickwand-dev
-sudo aptitude -y install mysql-server-5.5 libmysql++-dev libmysqlclient-dev
+cd ~/rails/wingolfsplattform
+bundle config local.your_platform ~/rails/your_platform
+```
+
+## Schritt 3: Hilfspakete installieren
+
+Um die Applikation lokal auszuführen, wird eine Reihe von Hilfspaketen benötigt. Unter **Ubuntu** beispielsweise können diese mit `apt-get install` installiert werden.
+
+```bash
+# bash
+# Install requirements for ruby gems.
+apt-get update && apt-get install aptitude
+aptitude install libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev imagemagick libmagick-dev
+
+# Install nodejs.
+aptitude install build-essential libssl-dev
+curl -sL https://deb.nodesource.com/setup_7.x | bash
+aptitude install -y nodejs
+node --version
+npm i -g yarn
 ```
 
 **Andere Systeme:**
 * [[Tipps für Arch Linux]]
-* [Tipps für Gentoo](Tipps für Gentoo)
-* [Tipps für Mac OS](Tipps für Mac OS)
+* [[Tipps für Gentoo]]
+* [[Tipps für Mac OS]]
 
 **Trouble Shooting:** Es muss sichergestellt werden, dass `/usr/sbin/sendmail` auf der Entwicklungsmaschine installiert ist. Der Mailer erzeugt keine Fehlermeldung. Wenn man aber keine E-Mails von der Entwicklungsmaschine erhält, findet sich vielleicht etwas im Log: `/var/log/mail.err`.
 
@@ -157,14 +164,14 @@ Aktuell verwenden wir jeweils die Ruby-Version, die in der Datei [.ruby-version]
 1. Eine Ruby-Version lässt sich mit rbenv wie folgt installieren.
   ```bash
   # bash
-  rbenv install 2.0.0-p247
+  rbenv install 2.3.3
   rbenv rehash
   exec $SHELL -l
   ```
 1. Optional: Sollte man jedoch auch an anderen Ruby-Programmen arbeiten, empfiehlt sich das Setzen einer globalen Version:
   ```bash
   # bash
-  rbenv global 2.0.0-p247
+  rbenv global 2.3.3
   ```
 2. **Die virtuellen Ruby-Binaries der Pfad-Variable hinzufügen:**
   ```bash
@@ -273,10 +280,6 @@ cd ~/rails/wingolfsplattform
 
 # create database
 bundle exec rake db:create db:migrate
-
-# fill in initial data
-bundle exec rake bootstrap:all
-bundle exec rake import:corporations import:standard_workflows  # this may take some time
 ```
 
 ### Redis-Datenbank
@@ -304,30 +307,21 @@ bundle exec foreman start
 Redis.new(port: 6379).flushall
 ```
 
-## Schritt 6: Automatisierte Tests
+## Schritt 6: Docker
+
+## Schritt 7: Neo4j
+
+## Schritt 8: Automatisierte Tests
 
 ### PhantomJS installieren
 
 Als Simulator für eine JavaScript-Umgebung wird [PhantomJS](http://phantomjs.org/) verwendet. PhantomJS muss separat installiert werden, da eine aktuellere Version benötigt wird als in den meisten Paketquellen vorhanden.
 
-#### 64bit
-
 ```bash
 # bash
 mkdir /tmp/phantomjs && cd /tmp/phantomjs
-wget http://phantomjs.googlecode.com/files/phantomjs-1.8.1-linux-x86_64.tar.bz2
-tar xf phantomjs-1.8.1-linux-x86_64.tar.bz2
-sudo cp ./phantomjs-*/bin/phantomjs /usr/bin/phantomjs
-rm -r /tmp/phantomjs
-```
-
-#### 32bit
-
-```bash
-# bash
-mkdir /tmp/phantomjs && cd /tmp/phantomjs
-wget http://phantomjs.googlecode.com/files/phantomjs-1.9.0-linux-i686.tar.bz2
-tar xf phantomjs-1.9.0-linux-i686.tar.bz2
+wget http://phantomjs.googlecode.com/files/phantomjs-2.1.1-linux-x86_64.tar.bz2
+tar xf phantomjs-2.1.1-linux-x86_64.tar.bz2
 sudo cp ./phantomjs-*/bin/phantomjs /usr/bin/phantomjs
 rm -r /tmp/phantomjs
 ```
@@ -346,7 +340,7 @@ bundle exec rake
 Wenn alles gut geht, sollten die Tests nach einigen Minuten mit `0 failures` abschließen.
 
 
-## Schritt 7: Anwendung im Browser öffnen
+## Schritt 9: Anwendung im Browser öffnen
 
 ### Server starten
 
@@ -401,7 +395,7 @@ account.save
 * **E-Mail kommt nicht an**: Überprüfen, ob in `/var/log/mail.err` der Fehler `My unqualified host name unknown` gemeldet wird, lässt sich das Problem beheben, indem die `/etc/hosts` korrigiert wird: Es darf nur eine Zeile mit `127.0.0.1` beginnen. Siehe auch: [http://serverfault.com/questions/58363](http://serverfault.com/questions/58363)
 
 
-## Schritt 8: Worker-Prozesse
+## Schritt 10: Worker-Prozesse
 
 Die Anwendung verwendet Worker-Prozesse, die im Hintergrund Aufgaben ausführen, etwa E-Mails bearbeiten.
 
@@ -418,7 +412,7 @@ foreman stop   # Worker ausschalten. Oder: Ctrl+C.
 
 Auf dem Produktiv-Server erzeugt das Deployment-Skript einen Service `wingolfsplattform-workers`, der die Foreman-Worker in [Procfile](https://github.com/fiedl/wingolfsplattform/blob/master/Procfile) startet. Dieser Service wird seinerseits von [monit](http://mmonit.com/monit/) verwaltet.
 
-## Schritt 9: Kleine Helferlein
+## Schritt 11: Kleine Helferlein
 
 ### `git`-Branch in Shell
 
@@ -458,3 +452,4 @@ alias cda='cd ~/rails/wingolfsplattform/vendor/engines/your_platform/app/assets/
 
 * [Editor-Einstellungen für `vim`](https://github.com/fiedl/wingolfsplattform/wiki/Einstellungen-für-vim)
 * Mac OS: Am Besten [Textmate](https://github.com/textmate/textmate) verwenden!
+
