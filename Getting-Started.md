@@ -112,16 +112,7 @@ Um die Applikation lokal auszuführen, wird eine Reihe von Hilfspaketen benötig
 
 ```bash
 # bash
-# Install requirements for ruby gems.
-apt-get update && apt-get install aptitude
-aptitude install libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev imagemagick libmagick-dev
-
-# Install nodejs.
-aptitude install build-essential libssl-dev
-curl -sL https://deb.nodesource.com/setup_7.x | bash
-aptitude install -y nodejs
-node --version
-npm i -g yarn
+apt install libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev imagemagick libmagick-dev pwgen
 ```
 
 **Andere Systeme:**
@@ -326,6 +317,17 @@ Redis.new(port: 6379).flushall
 ## Schritt 6: Docker
 
 ## Schritt 7: Neo4j
+
+## Schritt X: JavaScript
+
+```bash
+# Install nodejs.
+aptitude install build-essential libssl-dev
+curl -sL https://deb.nodesource.com/setup_7.x | bash
+aptitude install -y nodejs
+node --version
+npm i -g yarn
+```
 
 ## Schritt 8: Automatisierte Tests
 
