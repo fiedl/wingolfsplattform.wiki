@@ -37,7 +37,7 @@ Unter Ubuntu wird [git](http://git-scm.com/) wie folgt installiert.
 
 ```bash
 # bash
-sudo apt-get install git git-completion
+sudo apt install git
 ```
 
 ### git konfigurieren
@@ -112,7 +112,7 @@ Um die Applikation lokal auszuführen, wird eine Reihe von Hilfspaketen benötig
 
 ```bash
 # bash
-apt install libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev imagemagick libmagick-dev pwgen
+sudo apt install libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev imagemagick libmagick-dev pwgen
 ```
 
 **Andere Systeme:**
