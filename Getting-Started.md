@@ -128,7 +128,7 @@ Wir empfehlen die Verwendung von [rbenv](https://github.com/sstephenson/rbenv), 
 
 ```bash
 # bash
-sudo apt install rbenv ruby-build
+sudo apt install rbenv ruby-build ruby-dev
 ```
 
 ### Installation einer Ruby-Version
