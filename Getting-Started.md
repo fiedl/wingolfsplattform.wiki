@@ -120,20 +120,6 @@ apt install libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev imagem
 * [[Tipps für Gentoo]]
 * [[Tipps für Mac OS]]
 
-**Trouble Shooting:** Es muss sichergestellt werden, dass `/usr/sbin/sendmail` auf der Entwicklungsmaschine installiert ist. Der Mailer erzeugt keine Fehlermeldung. Wenn man aber keine E-Mails von der Entwicklungsmaschine erhält, findet sich vielleicht etwas im Log: `/var/log/mail.err`.
-
-Es muss sichergestellt sein, dass in `/etc/hosts` die Loop-Back-Schleife richtig definiert ist, z.B.
-
-```
-# /etc/hosts
-# ...
-127.0.0.1       localhost localhost.localdomain my-dev-box
-# ...
-```
-
-Weitere Informationen: http://serverfault.com/questions/58363/my-unqualified-host-name-foo-bar-unknown-problem
-
-
 ## Schritt 4: Ruby mit rbenv
 
 Wir empfehlen die Verwendung von [rbenv](https://github.com/sstephenson/rbenv), einer Software zur Verwaltung verschiedener Ruby-Versionen auf einer Entwicklungsmaschine. Alternativ kann stattdessen beispielsweise [rvm](https://rvm.io/) oder die entsprechende Ruby-Version aus den Paketquellen des Systems verwendet werden.
