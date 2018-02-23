@@ -19,6 +19,10 @@ Hier eine kurze Auswahl einführender Literatur zur Versionsverwaltungs-Software
 - https://help.github.com/articles/set-up-git
 - http://git-scm.com/book/ch1-3.html
 
+### Ruby
+
+- http://tryruby.org/ (Interaktiv)
+
 ### Ruby on Rails
 - http://railscasts.com/episodes/310-getting-started-with-rails
 - http://ruby.railstutorial.org/ruby-on-rails-tutorial-book
@@ -81,25 +85,26 @@ Der so erzeugte Schlüssel kann mit `cat .ssh/id_rsa.pub` angezeigt werden. Der 
 **Weitere Informationen:** [https://help.github.com/articles/generating-ssh-keys](https://help.github.com/articles/generating-ssh-keys)
 
 
-### Projekt klonen
+### Projekt forken und klonen
+
+Der Quellcode der Wingolfsplattform ist in zwei Teile aufgeteilt. In "YourPlatform", dem größeren Teil, befindet sich die Plattform so weit, wie sie auch von anderen Organisationen genutzt werden kann. In "Wingolfsplattform" befinden sich lediglich die Wingolfs-Spezifika, z.B. die Definition von Aktivitätszahlen oder Bezirksverbänden.
+
+Um an der Plattform mitzuentwickeln, erstellt man zunächst jeweils einen Github-Fork der beiden Projekte:
+
+- https://github.com/fiedl/your_platform
+- https://github.com/fiedl/wingolfsplattform
+
+Danach wird das Projekt auf die lokale Entwicklungsmaschine geklont:
 
 ```bash
 # bash
 mkdir ~/rails
 cd ~/rails
-git clone git@github.com:fiedl/wingolfsplattform.git
-git clone git@github.com:fiedl/your_platform.git
+git clone git@github.com:your-username/wingolfsplattform.git
+git clone git@github.com:your-username/your_platform.git
 ```
 
 Damit wird das Code-Repository der Wingolfsplattform in das lokale Verzeichnis `~/rails/wingolfsplattform` kopiert. Die YourPlatform-Engine, die den Großteil des Codes enthält, wird nach `~/rails/your_platform` geklont.
-
-Damit die lokale Entwicklungsversion der Wingolfsplattform weiß, dass sie auch den lokalen Quellcode von YourPlatform verwenden soll:
-
-```bash
-# bash
-cd ~/rails/wingolfsplattform
-bundle config local.your_platform ~/rails/your_platform
-```
 
 ## Schritt 3: Hilfspakete installieren
 
@@ -199,6 +204,17 @@ cd ~/rails/wingolfsplattform
 gem install bundle
 rbenv rehash
 ```
+
+### Projekte lokal verbinden
+
+Damit die lokale Entwicklungsversion der Wingolfsplattform weiß, dass sie auch den lokalen Quellcode von YourPlatform verwenden soll:
+
+```bash
+# bash
+cd ~/rails/wingolfsplattform
+bundle config local.your_platform ~/rails/your_platform
+```
+
 
 ### Ruby-Pakete für die Wingolfsplattform installieren
 
@@ -452,4 +468,3 @@ alias cda='cd ~/rails/wingolfsplattform/vendor/engines/your_platform/app/assets/
 
 * [Editor-Einstellungen für `vim`](https://github.com/fiedl/wingolfsplattform/wiki/Einstellungen-für-vim)
 * Mac OS: Am Besten [Textmate](https://github.com/textmate/textmate) verwenden!
-
