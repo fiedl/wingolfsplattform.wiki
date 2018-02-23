@@ -122,22 +122,14 @@ sudo apt install libssl-dev g++ libxml2 libxslt-dev libreadline-dev libicu-dev i
 
 ## Schritt 4: Ruby mit rbenv
 
-Wir empfehlen die Verwendung von [rbenv](https://github.com/sstephenson/rbenv), einer Software zur Verwaltung verschiedener Ruby-Versionen auf einer Entwicklungsmaschine. Alternativ kann stattdessen beispielsweise [rvm](https://rvm.io/) oder die entsprechende Ruby-Version aus den Paketquellen des Systems verwendet werden.
+Wir empfehlen die Verwendung von [rbenv](https://github.com/sstephenson/rbenv), einer Software zur Verwaltung verschiedener Ruby-Versionen auf einer Entwicklungsmaschine.
 
 ### Installation von rbenv
 
-1. Optional: Gegebenenfalles Ruby über die systemeigene Paketverwaltung deinstallieren.
-2. Optional: Gegebenenfalles [rvm entfernen](http://stackoverflow.com/questions/3558656/how-to-remove-rvm-ruby-version-manager-from-my-system).
-3. **rbenv installieren:**
 ```bash
 # bash
-git clone git://github.com/sstephenson/rbenv.git ~/.rbenv
-echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc # oder .zshrc{,.local} oder ...
-echo 'eval "$(rbenv init -)"' >> ~/.bashrc # oder .zshrc{,.local} oder ...
-exec $SHELL -l
-git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+sudo apt install rbenv ruby-build
 ```
-**Weitere Informationen:** [https://github.com/sstephenson/rbenv/#installation](https://github.com/sstephenson/rbenv/#installation)
 
 ### Installation einer Ruby-Version
 
