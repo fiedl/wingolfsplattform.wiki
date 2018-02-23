@@ -129,43 +129,26 @@ Wir empfehlen die Verwendung von [rbenv](https://github.com/sstephenson/rbenv), 
 ```bash
 # bash
 sudo apt install rbenv ruby-build ruby-dev
+rbenv init
+
+echo 'eval "$(rbenv init -)"' >> ~/.bashrc
+bash
 ```
 
 ### Installation einer Ruby-Version
 
 Aktuell verwenden wir jeweils die Ruby-Version, die in der Datei [.ruby-version](https://github.com/fiedl/wingolfsplattform/blob/master/.ruby-version) angegeben ist.
 
-1. Eine Ruby-Version lässt sich mit rbenv wie folgt installieren.
-  ```bash
-  # bash
-  rbenv install 2.3.3
-  rbenv rehash
-  exec $SHELL -l
-  ```
-1. Optional: Sollte man jedoch auch an anderen Ruby-Programmen arbeiten, empfiehlt sich das Setzen einer globalen Version:
-  ```bash
-  # bash
-  rbenv global 2.3.3
-  ```
-2. **Die virtuellen Ruby-Binaries der Pfad-Variable hinzufügen:**
-  ```bash
-  # bash
-  echo 'export PATH="$HOME/.rbenv/shims:$PATH"' >> ~/.bashrc # oder .zshrc{,.local}
-  ```
-3. **Die Shell reinitialisieren:**
-  ```bash
-  # bash
-  exec $SHELL -l
-  ```
-4. Überprüfen, ob alles funktioniert. Das folgende Kommando sollte die aktuelle Ruby-Version anzeigen:
-  ```bash
-  # bash
-  ruby --version
-  ```
+```bash
+# bash
+rbenv install 2.3.3
+rbenv global 2.3.3
+ruby --version
+```
 
 ### Gem Bundler installieren
 
-Ruby bringt eine eigene Paketverwaltung mit, mit dessen Hilfe schnell die Ruby-Pakete installiert werden können, die für ein Projekt notwendig sind. Die nötigen Pakete sind in der Datei [Gemfile](https://github.com/fiedl/wingolfsplattform/blob/master/Gemfile) spezifiziert und können mit dem [gem bundler](http://gembundler.com/) installiert werden. Der Bundler muss hierzu vorher wie folgt installiert werden:
+Ruby bringt eine eigene Paketverwaltung mit, mit deren Hilfe schnell die Ruby-Pakete installiert werden können, die für ein Projekt notwendig sind. Die nötigen Pakete sind in der Datei [Gemfile](https://github.com/fiedl/wingolfsplattform/blob/master/Gemfile) spezifiziert und können mit dem [gem bundler](http://gembundler.com/) installiert werden. Der Bundler muss hierzu vorher wie folgt installiert werden:
 
 ```bash
 # bash
