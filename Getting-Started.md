@@ -146,14 +146,14 @@ rbenv global 2.3.3
 ruby --version
 ```
 
-### Gem Bundler installieren
+### Bundler installieren
 
-Ruby bringt eine eigene Paketverwaltung mit, mit deren Hilfe schnell die Ruby-Pakete installiert werden können, die für ein Projekt notwendig sind. Die nötigen Pakete sind in der Datei [Gemfile](https://github.com/fiedl/wingolfsplattform/blob/master/Gemfile) spezifiziert und können mit dem [gem bundler](http://gembundler.com/) installiert werden. Der Bundler muss hierzu vorher wie folgt installiert werden:
+Ruby bringt eine eigene Paketverwaltung mit, mit deren Hilfe schnell die Ruby-Pakete installiert werden können, die für ein Projekt notwendig sind. Die nötigen Pakete sind in der Datei [Gemfile](https://github.com/fiedl/wingolfsplattform/blob/master/Gemfile) spezifiziert und können mit dem [Bundler](http://bundler.io) installiert werden. Der Bundler muss hierzu vorher wie folgt installiert werden:
 
 ```bash
 # bash
 cd ~/rails/wingolfsplattform
-gem install bundle
+gem install bundler
 rbenv rehash
 ```
 
