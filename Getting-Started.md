@@ -339,7 +339,25 @@ Yarn installieren:
 npm i -g yarn
 ```
 
-## Schritt 8: Automatisierte Tests
+## Schritt 8: Secrets
+
+Geheime Informationen wie SMTP-Passwörter, API-Schlüssel zu externen Anwendungen werden in `config/secrets.yml` gespeichert. Für die lokale Entwicklungsumgebung braucht man nur einen Schlüssel, nämlich `secret_key_base`, das zur Verschlüsselung verwendet wird.
+
+Man braucht zwei Schlüssel: Einen für die Entwicklungsumgebung, einen für die Test-Umgebung. Einfach mit `pwgen 100` erstellen.
+
+Die beiden Schlüssel fügt man dann in die Datei `config/secrets.yml` ein:
+
+```yaml
+# ~/rails/wingolfsplattform/config/secrets.yml
+
+development:
+  secret_key_base: your-secret-key-base-for-development-here
+
+test:
+  secret_key_base: your-secret-key-base-for-testing-here
+```
+
+## Schritt 9: Automatisierte Tests
 
 ### SQL-Datenbank erstellen
 
@@ -363,7 +381,7 @@ bundle exec rake
 Wenn alles gut geht, sollten die Tests nach einigen Minuten mit `0 failures` abschließen.
 
 
-## Schritt 9: Anwendung im Browser öffnen
+## Schritt 10: Anwendung im Browser öffnen
 
 ### Server starten
 
