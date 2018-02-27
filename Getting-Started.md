@@ -460,37 +460,13 @@ Die Liste der Hintergrund-Worker-Prozesse befindet sich in der Datei [Procfile](
 Um die Worker auf der lokalen Entwicklungsmaschine zu starten bzw. zu stoppen, sind folgende Kommandos möglich:
 
 ```bash
-# bash (auf der Entwicklungsmaschine)
+# bash
 cd ~/rails/wingolfsplattform
 foreman start  # Worker starten
 foreman stop   # Worker ausschalten. Oder: Ctrl+C.
 ```
 
-Auf dem Produktiv-Server erzeugt das Deployment-Skript einen Service `wingolfsplattform-workers`, der die Foreman-Worker in [Procfile](https://github.com/fiedl/wingolfsplattform/blob/master/Procfile) startet. Dieser Service wird seinerseits von [monit](http://mmonit.com/monit/) verwaltet.
-
 ## Schritt 13: Kleine Helferlein
-
-### `git`-Branch in Shell
-
-Bei der Arbeit in der Shell ist es hilfreich, den aktuellen Git-Branch anzeigen zu lassen. Beispielsweise:
-
-```bash
-# ~/.bashrc
-# ...
-PS1='\n\u@\h:\w$(__git_ps1 " (%s)")\$ '
-```
-
-### Abkürzung für `bundle exec`
-
-Um stets sicherzustellen, dass die gems in der für das Projekt richtigen Version verwendet werden, wird jeder Aufruf von Ruby-Skripten mit `bundle exec` gepräfixt, z.B. `bundle exec rails server`, `bundle exec rails console` oder `bundle exec guard`. Um Schreibaufwand zu sparen, ohne aber Bin-Stubs installieren zu müssen, empfiehlt sich ein entsprechender Kurzbefehl-Alias:
-
-```bash
-# ~/.bashrc
-# ...
-alias be='bundle exec'
-alias bi='bundle install'
-alias bu='bundle update'
-```
 
 ### Pfad-Kürzel
 
@@ -500,8 +476,7 @@ Es empfiehlt sich Kurzbefehle für häufig verwendete Pfade anzulegen, um beispi
 # ~/.bashrc
 # ...
 alias cdw='cd ~/rails/wingolfsplattform'
-alias cdy='cd ~/rails/wingolfsplattform/vendor/engines/your_platform'
-alias cda='cd ~/rails/wingolfsplattform/vendor/engines/your_platform/app/assets/javascripts/'
+alias cdy='cd ~/rails/your_platform'
 ```
 
 ### Editor-Einstellungen
