@@ -270,6 +270,16 @@ docker-compose up wingolfsplattform_neo4j wingolfsplattform_neo4j_test
 
 Durch das obige Kommando werden zwei Neo4j-Datenbank-Services gestartet, einer für die Entwicklungsumgebung und einer für die automatisierten Tests.
 
+Testhalber kann http://localhost:7474/ im Browser öffnen (Benutzer: neo4j, Passwort: trinity), um sich die (noch leere) Graph-Datenbank anzusehen.
+
+Damit auch die Plattform weiß, wie sie sich zu Neo4j verbinden soll, müssen noch zwei Umgebungsvariablen gesetzt werden:
+
+```bash
+# bash
+echo 'export NEO4J_REST_URL_TEST="http://neo4j:trinity@localhost:7475/"' >> ~/.bashrc
+echo 'export NEO4J_REST_URL="http://neo4j:trinity@localhost:7474/"' >> ~/.bashrc
+```
+
 ## Schritt 7: Ruby-Pakete
 
 ### Bundler installieren
@@ -315,6 +325,13 @@ sudo apt install nodejs
 node --version
 ```
 
+Node-Package-Manager installieren:
+
+```bash
+# bash
+sudo apt install npm
+```
+
 Yarn installieren:
 
 ```bash
@@ -333,21 +350,6 @@ cd ~/rails/wingolfsplattform
 # create database
 bundle exec rake db:create db:migrate
 ```
-
-### PhantomJS installieren
-
-Als Simulator für eine JavaScript-Umgebung wird [PhantomJS](http://phantomjs.org/) verwendet. PhantomJS muss separat installiert werden, da eine aktuellere Version benötigt wird als in den meisten Paketquellen vorhanden.
-
-```bash
-# bash
-mkdir /tmp/phantomjs && cd /tmp/phantomjs
-wget http://phantomjs.googlecode.com/files/phantomjs-2.1.1-linux-x86_64.tar.bz2
-tar xf phantomjs-2.1.1-linux-x86_64.tar.bz2
-sudo cp ./phantomjs-*/bin/phantomjs /usr/bin/phantomjs
-rm -r /tmp/phantomjs
-```
-
-**Weitere Informationen:** [http://phantomjs.org/download.html](http://phantomjs.org/download.html)
 
 ### Tests laufen lassen
 
