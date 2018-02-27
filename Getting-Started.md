@@ -309,9 +309,9 @@ NodeJS installieren:
 
 ```bash
 # bash
-apt install build-essential libssl-dev
-curl -sL https://deb.nodesource.com/setup_7.x | bash
-apt install nodejs
+sudo apt install build-essential libssl-dev
+sudo curl -sL https://deb.nodesource.com/setup_7.x | bash
+sudo apt install nodejs
 node --version
 ```
 
