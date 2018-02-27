@@ -152,7 +152,7 @@ Docker installieren:
 
 ```bash
 # bash
-sudo snap install docker
+sudo apt install docker.io docker-compose
 ```
 
 Den Benutzer in die Docker-Gruppe eintragen, damit man Docker steuern kann:
@@ -168,10 +168,12 @@ sudo snap enable docker
 
 Danach neu einloggen, damit man Mitglied der Gruppe wird.
 
-Als Orchestrierungswerkzeug verwenden wir [Docker-Compose](https://github.com/docker/compose), das wie folgt noch installiert werden muss:
+Als Orchestrierungswerkzeug verwenden wir [Docker-Compose](https://github.com/docker/compose). Wenn die oben installierte Version zu alt sein sollte, kann man wie folgt eine neuere nachinstallieren:
 
 ```bash
 # bash
+docker-compose --version
+
 sudo curl -o /usr/local/bin/docker-compose -L "https://github.com/docker/compose/releases/download/1.15.0/docker-compose-$(uname -s)-$(uname -m)"
 sudo chmod +x /usr/local/bin/docker-compose
 ```
@@ -268,7 +270,7 @@ docker-compose up wingolfsplattform_neo4j wingolfsplattform_neo4j_test
 
 Durch das obige Kommando werden zwei Neo4j-Datenbank-Services gestartet, einer für die Entwicklungsumgebung und einer für die automatisierten Tests.
 
-## Schritt X: Ruby-Pakete installieren
+## Schritt 7: Ruby-Pakete
 
 ### Bundler installieren
 
@@ -291,7 +293,6 @@ cd ~/rails/wingolfsplattform
 bundle config local.your_platform ~/rails/your_platform
 ```
 
-
 ### Ruby-Pakete für die Wingolfsplattform installieren
 
 Nachdem der Bundler installiert ist, können die jeweils aktuellen Pakete für die Wingolfsplattform wie folgt installiert werden:
@@ -302,8 +303,7 @@ cd ~/rails/wingolfsplattform
 bundle install
 ```
 
-
-## Schritt X: JavaScript
+## Schritt 8: JavaScript
 
 ```bash
 # Install nodejs.
@@ -314,10 +314,9 @@ node --version
 npm i -g yarn
 ```
 
+## Schritt 8: Automatisierte Tests
 
-### Entwicklungs-Datenbank erstellen
-
-Zum lokalen Betrieb der Anwendung im Entwicklungs-Modus ("development environment") muss eine entsprechende Datenbank erstellt und mit initialen Daten gespeist werden.
+### SQL-Datenbank erstellen
 
 ```bash
 # bash
@@ -326,8 +325,6 @@ cd ~/rails/wingolfsplattform
 # create database
 bundle exec rake db:create db:migrate
 ```
-
-## Schritt 8: Automatisierte Tests
 
 ### PhantomJS installieren
 
