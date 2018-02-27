@@ -106,6 +106,17 @@ git clone git@github.com:your-username/your_platform.git
 
 Damit wird das Code-Repository der Wingolfsplattform in das lokale Verzeichnis `~/rails/wingolfsplattform` kopiert. Die YourPlatform-Engine, die den Großteil des Codes enthält, wird nach `~/rails/your_platform` geklont.
 
+Die beiden Haupt-Repositories fügt man als Upstream-Remotes hinzu:
+
+```bash
+# bash
+cd ~/rails/wingolfsplattform
+git remote add upstream git@github.com:fiedl/wingolfsplattform.git
+
+cd ~/rails/your_platform
+git remote add upstream git@github.com:fiedl/your_platform.git
+```
+
 ## Schritt 3: Hilfspakete installieren
 
 Um die Applikation lokal auszuführen, wird eine Reihe von Hilfspaketen benötigt. Unter **Ubuntu** beispielsweise können diese mit `apt-get install` installiert werden.
