@@ -168,6 +168,16 @@ sudo snap enable docker
 
 Danach neu einloggen, damit man Mitglied der Gruppe wird.
 
+Als Orchestrierungswerkzeug verwenden wir [Docker-Compose](https://github.com/docker/compose), das wie folgt noch installiert werden muss:
+
+```bash
+# bash
+sudo curl -o /usr/local/bin/docker-compose -L "https://github.com/docker/compose/releases/download/1.15.0/docker-compose-$(uname -s)-$(uname -m)"
+sudo chmod +x /usr/local/bin/docker-compose
+```
+
+Quelle: https://www.digitalocean.com/community/tutorials/how-to-install-docker-compose-on-ubuntu-16-04
+
 ## Schritt 6: Datenbanken
 
 ### Installation von MySQL
@@ -226,18 +236,6 @@ test:
 * Wenn lokal auch andere Anwendungen MySQL verwenden, sollte ein [eigener Datenbank-Benutzer für die Wingolfsplattform erstellt werden](http://dev.mysql.com/doc/refman/5.1/de/adding-users.html).
 * Falls das Root-Passwort zurückgesetzt werden muss, [findet sich hier eine Anleitung](http://www.cyberciti.biz/tips/recover-mysql-root-password.html).
 
-### Entwicklungs-Datenbank erstellen
-
-Zum lokalen Betrieb der Anwendung im Entwicklungs-Modus ("development environment") muss eine entsprechende Datenbank erstellt und mit initialen Daten gespeist werden.
-
-```bash
-# bash
-cd ~/rails/wingolfsplattform
-
-# create database
-bundle exec rake db:create db:migrate
-```
-
 ### Redis-Datenbank
 
 Zum Caching und für Worker-Abläufe verwenden wir eine [Redis-Datenbank](http://redis.io).
@@ -245,26 +243,30 @@ Es muss also zunächst **redis installiert** werden:
 
 ```bash
 # bash
-sudo apt-get install redis-server
+sudo apt install redis-server
 ```
 
-**Dienst starten**: Die Hintergrund-Dienste werden in der Entwicklungsumgebung mit Foreman gestartet. Weitere Informationen im [Schritt 8](https://github.com/fiedl/wingolfsplattform/wiki/Getting-Started#schritt-8-worker-prozesse).
+### Neo4j-Datenbank
+
+Als Graph-Datenbank verwenden wir [Neo4j](http://neo4j.com).
+
+Neo4j betreiben wir als Docker-Container, sodass Neo4j nicht manuell installiert und eingerichtet werden muss, sondern lediglich das Repository mit der entsprechenden Konfiguration geklont werden muss:
 
 ```bash
 # bash
-cd ~/rails/wingolfsplattform
-bundle exec foreman start
+cd ~/rails
+git clone git@github.com:fiedl/wingolfsplattform-docker.git
 ```
 
-**Daten zurücksetzen**: Sollten die Redis-Daten zurückgesetzt werden müssen, ist dies in der Rails-Konsole mit folgendem Kommando zu erreichen. **Vorsicht!** Das löscht die gesamte Redis-Datenbank. Das ist nur bedenklich, falls die Redis-Datenbank auf dem Entwicklungsrechner noch für andere Zwecke verwendet wird.
+Damit kann Neo4j dann gestartet werden, am Besten in einem separaten Terminal-Tab.
 
-```ruby
-# rails console   (bundle exec rails console)
-Redis.new(port: 6379).flushall
+```bash
+# bash
+cd ~/rails/wingolfsplattform-docker
+docker-compose up wingolfsplattform_neo4j wingolfsplattform_neo4j_test
 ```
 
-
-## Schritt 7: Neo4j
+Durch das obige Kommando werden zwei Neo4j-Datenbank-Services gestartet, einer für die Entwicklungsumgebung und einer für die automatisierten Tests.
 
 ## Schritt X: Ruby-Pakete installieren
 
@@ -310,6 +312,19 @@ curl -sL https://deb.nodesource.com/setup_7.x | bash
 aptitude install -y nodejs
 node --version
 npm i -g yarn
+```
+
+
+### Entwicklungs-Datenbank erstellen
+
+Zum lokalen Betrieb der Anwendung im Entwicklungs-Modus ("development environment") muss eine entsprechende Datenbank erstellt und mit initialen Daten gespeist werden.
+
+```bash
+# bash
+cd ~/rails/wingolfsplattform
+
+# create database
+bundle exec rake db:create db:migrate
 ```
 
 ## Schritt 8: Automatisierte Tests
