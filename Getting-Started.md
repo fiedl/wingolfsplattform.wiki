@@ -426,46 +426,32 @@ Dieser Server-Prozess muss im Hintergrund weiter laufen. Es bietet sich an, ihn 
 
 Nach Start des Servers ist die lokale Anwendung im Browser unter der Url [http://localhost:3000](http://localhost:3000) erreichbar.
 
-### Benutzer erstellen
+## Schritt 11: Rails-Console
 
-Um sich im Browser am System anzumelden, muss zunächst ein Benutzer erstellt werden:
+Mit Hilfe der Rails-Console kann man auf den Model-Layer der Plattform zugreifen, ohne die Benutzeroberfläche zu verwenden.
 
 ```bash
-# bash
 cd ~/rails/wingolfsplattform
-bundle exec rails console
+bin/rails console
 ```
+
+### Beispiel: Anzahl der Benutzer abfragen
 
 ```ruby
 # rails console
-user = User.create( first_name: "Your First Name", last_name: "Your Last Name", email: "your.email@example.com", alias: "your.username" )
-user.activate_account
-user.global_admin = true
+User.all.count
 ```
 
-Ein Passwort wird an die angegebene Adresse per E-Mail übermittelt.
-
-#### Trouble Shooting
-
-* Sollte beim Öffnen der Rails-Console ein Fehler bezüglich Readline angezeigt werden
-("uninitialized constant IRB::ReadlineInputMethod::Readline (NameError)"),
-muss die Ruby-Version erneut installiert werden (oben wurde rb-readline via bundler installiert, da dieses Ruby-Paket im Gemfile vorkommt.): `rbenv install 2.0.0-p247 CONFIGURE_OPTS="--with-readline-dir=/usr/include/readline"`.
-
-* **Manuelles Setzen des Passwortes**:
-Es ist ein Passwort mit mindestens 8 Zeichen erforderlich.
+### Beispiel: E-Mail-Adresse ändern
 
 ```ruby
 # rails console
 user = User.first
-account = user.account
-account.password = "my_secret!password"
-account.save
+user.email = "mustermann@example.com"
+user.save
 ```
 
-* **E-Mail kommt nicht an**: Überprüfen, ob in `/var/log/mail.err` der Fehler `My unqualified host name unknown` gemeldet wird, lässt sich das Problem beheben, indem die `/etc/hosts` korrigiert wird: Es darf nur eine Zeile mit `127.0.0.1` beginnen. Siehe auch: [http://serverfault.com/questions/58363](http://serverfault.com/questions/58363)
-
-
-## Schritt 10: Worker-Prozesse
+## Schritt 12: Worker-Prozesse
 
 Die Anwendung verwendet Worker-Prozesse, die im Hintergrund Aufgaben ausführen, etwa E-Mails bearbeiten.
 
@@ -482,7 +468,7 @@ foreman stop   # Worker ausschalten. Oder: Ctrl+C.
 
 Auf dem Produktiv-Server erzeugt das Deployment-Skript einen Service `wingolfsplattform-workers`, der die Foreman-Worker in [Procfile](https://github.com/fiedl/wingolfsplattform/blob/master/Procfile) startet. Dieser Service wird seinerseits von [monit](http://mmonit.com/monit/) verwaltet.
 
-## Schritt 11: Kleine Helferlein
+## Schritt 13: Kleine Helferlein
 
 ### `git`-Branch in Shell
 
