@@ -350,6 +350,15 @@ Yarn installieren:
 npm i -g yarn
 ```
 
+Danach mit Yarn und Webpack die benötigten JavaScript-Bibliotheken installieren:
+
+```bash
+# bash
+cd ~/rails/your_platform
+yarn install
+bin/pack
+```
+
 ## Schritt 8: Secrets
 
 Geheime Informationen wie SMTP-Passwörter, API-Schlüssel zu externen Anwendungen werden in `config/secrets.yml` gespeichert. Für die lokale Entwicklungsumgebung braucht man nur einen Schlüssel, nämlich `secret_key_base`, das zur Verschlüsselung verwendet wird.
