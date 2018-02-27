@@ -359,14 +359,14 @@ test:
 
 ## Schritt 9: Automatisierte Tests
 
-### SQL-Datenbank erstellen
+### SQL-Datenbanken erstellen
 
 ```bash
 # bash
 cd ~/rails/wingolfsplattform
 
 # create database
-bundle exec rake db:create db:migrate
+bin/rails db:create db:migrate
 ```
 
 ### Tests laufen lassen
@@ -374,8 +374,7 @@ bundle exec rake db:create db:migrate
 ```bash
 # bash
 cd ~/rails/wingolfsplattform
-bundle exec rake db:test:prepare
-bundle exec rake
+bin/rspec
 ```
 
 Wenn alles gut geht, sollten die Tests nach einigen Minuten mit `0 failures` abschließen.
@@ -388,7 +387,7 @@ Wenn alles gut geht, sollten die Tests nach einigen Minuten mit `0 failures` abs
 ```bash
 # bash
 cd ~/rails/wingolfsplattform
-bundle exec rails server
+bin/rails server
 ```
 
 Dieser Server-Prozess muss im Hintergrund weiter laufen. Es bietet sich an, ihn in einem eigenen Terminal-Tab zu starten, um die Debug-Meldungen dort lesen zu können.
