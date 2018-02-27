@@ -170,13 +170,11 @@ Danach neu einloggen, damit man Mitglied der Gruppe wird.
 
 ## Schritt 6: Datenbanken
 
-Um die Applikation nur kurz lokal auszurpobieren, genügt eine [sqlite](http://www.sqlite.org/)-Datenbank. Für ausgiebigere Tests und Weiterentwicklung wird die Verwendung einer [MySQL](http://www.mysql.de/)-Datenbank empfohlen.
-
 ### Installation von MySQL
 
 ```bash
 # bash
-sudo aptitude -y install mysql-server-5.5 libmysql++-dev libmysqlclient-dev
+sudo apt install mysql-server libmysql++-dev libmysqlclient-dev
 ```
 
 ### Konfiguration von MySQL
