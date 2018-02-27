@@ -305,12 +305,20 @@ bundle install
 
 ## Schritt 8: JavaScript
 
+NodeJS installieren:
+
 ```bash
-# Install nodejs.
-aptitude install build-essential libssl-dev
+# bash
+apt install build-essential libssl-dev
 curl -sL https://deb.nodesource.com/setup_7.x | bash
-aptitude install -y nodejs
+apt install nodejs
 node --version
+```
+
+Yarn installieren:
+
+```bash
+# bash
 npm i -g yarn
 ```
 
