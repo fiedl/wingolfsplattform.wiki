@@ -366,7 +366,17 @@ test:
 cd ~/rails/wingolfsplattform
 
 # create database
-bin/rails db:create db:migrate
+bin/rails db:create db:migrate db:test:prepare
+```
+
+### Gecko-Treiber installieren
+
+Um in den automatischen Tests mit dem Browser zu interagieren, verwenden wir den [Firefox-Gecko-Treiber](https://github.com/mozilla/geckodriver/releases):
+
+```bash
+# bash
+curl -L https://github.com/mozilla/geckodriver/releases/download/v0.19.1/geckodriver-v0.19.1-linux64.tar.gz | tar -xz
+sudo mv geckodriver /usr/local/bin/
 ```
 
 ### Tests laufen lassen
