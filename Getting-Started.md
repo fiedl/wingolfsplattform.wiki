@@ -146,39 +146,29 @@ rbenv global 2.3.3
 ruby --version
 ```
 
-### Bundler installieren
+## Schritt 5: Docker
 
-Ruby bringt eine eigene Paketverwaltung mit, mit deren Hilfe schnell die Ruby-Pakete installiert werden können, die für ein Projekt notwendig sind. Die nötigen Pakete sind in der Datei [Gemfile](https://github.com/fiedl/wingolfsplattform/blob/master/Gemfile) spezifiziert und können mit dem [Bundler](http://bundler.io) installiert werden. Der Bundler muss hierzu vorher wie folgt installiert werden:
-
-```bash
-# bash
-cd ~/rails/wingolfsplattform
-gem install bundler
-rbenv rehash
-```
-
-### Projekte lokal verbinden
-
-Damit die lokale Entwicklungsversion der Wingolfsplattform weiß, dass sie auch den lokalen Quellcode von YourPlatform verwenden soll:
+Docker installieren:
 
 ```bash
 # bash
-cd ~/rails/wingolfsplattform
-bundle config local.your_platform ~/rails/your_platform
+sudo snap install docker
 ```
 
-
-### Ruby-Pakete für die Wingolfsplattform installieren
-
-Nachdem der Bundler installiert ist, können die jeweils aktuellen Pakete für die Wingolfsplattform wie folgt installiert werden:
+Den Benutzer in die Docker-Gruppe eintragen, damit man Docker steuern kann:
 
 ```bash
 # bash
-cd ~/rails/wingolfsplattform
-bundle install
+sudo addgroup --system docker
+sudo adduser $USER docker
+newgrp docker
+sudo snap disable docker
+sudo snap enable docker
 ```
 
-## Schritt 5: Datenbank und Konfiguration
+Danach neu einloggen, damit man Mitglied der Gruppe wird.
+
+## Schritt 6: Datenbanken
 
 Um die Applikation nur kurz lokal auszurpobieren, genügt eine [sqlite](http://www.sqlite.org/)-Datenbank. Für ausgiebigere Tests und Weiterentwicklung wird die Verwendung einer [MySQL](http://www.mysql.de/)-Datenbank empfohlen.
 
@@ -275,9 +265,43 @@ bundle exec foreman start
 Redis.new(port: 6379).flushall
 ```
 
-## Schritt 6: Docker
 
 ## Schritt 7: Neo4j
+
+## Schritt X: Ruby-Pakete installieren
+
+### Bundler installieren
+
+Ruby bringt eine eigene Paketverwaltung mit, mit deren Hilfe schnell die Ruby-Pakete installiert werden können, die für ein Projekt notwendig sind. Die nötigen Pakete sind in der Datei [Gemfile](https://github.com/fiedl/wingolfsplattform/blob/master/Gemfile) spezifiziert und können mit dem [Bundler](http://bundler.io) installiert werden. Der Bundler muss hierzu vorher wie folgt installiert werden:
+
+```bash
+# bash
+cd ~/rails/wingolfsplattform
+gem install bundler
+rbenv rehash
+```
+
+### Projekte lokal verbinden
+
+Damit die lokale Entwicklungsversion der Wingolfsplattform weiß, dass sie auch den lokalen Quellcode von YourPlatform verwenden soll:
+
+```bash
+# bash
+cd ~/rails/wingolfsplattform
+bundle config local.your_platform ~/rails/your_platform
+```
+
+
+### Ruby-Pakete für die Wingolfsplattform installieren
+
+Nachdem der Bundler installiert ist, können die jeweils aktuellen Pakete für die Wingolfsplattform wie folgt installiert werden:
+
+```bash
+# bash
+cd ~/rails/wingolfsplattform
+bundle install
+```
+
 
 ## Schritt X: JavaScript
 
