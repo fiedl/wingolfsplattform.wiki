@@ -2,12 +2,15 @@ Die vorliegende Anleitung führt durch die Installation der Entwicklungsumgebung
 
 **Betriebsystem:**
 
-  * Aufgrund ihrer aktuellen Popularität geht diese Anleitung exemplarisch von einer frischen Installation der **Linux-Distribution [Ubuntu](http://www.ubuntu.com/)** aus.
+  * Diese Anleitung demonstriert die Installation exemplarisch für die GNU/Linux-Distribution **Ubuntu**.
   * [[Tipps für Arch Linux]]
   * [[Tipps für Gentoo]]
   * [[Tipps für Mac OS]]
   * [[Tipps für Umgebung mit Docker]]
 
+## Einführungs-Video
+
+https://www.youtube.com/watch?v=SloUmkLRXcI
 
 ## Schritt 1: Einführende Literatur
 
