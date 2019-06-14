@@ -33,6 +33,10 @@ Eine wichtige Besonderheit ist bei zusammengesetzten Profilfeldern, beispielswei
 
 Gruppenzugehörigkeiten, z.B. Mitgliedschaften und Status-Zuordnungen in Verbindungen, wurden aufgrund einer Übergangslösung redundant gespeichert (`DagLink`). Alle Informationen aus indirekten Links `DagLink.where(direct: false)` sind als ungültig zu betrachten. Die gültigen Informationen ergeben sich rekursiv aus den direkten Verbindungen (`DagLink.where(direct: true)`). Beispielsweise wird per  `DagLink.where(ancestor_type: "Group", ancestor_id: 123, descendant_type: "User", descendant_id: 123).first.valid_from` der Beginn-Zeitpunkt einer direkten Mitgliedschaft des Benutzers mit der ID 123 in der Gruppe mit der ID 123 abgefragt.
 
+### Leibverhältnisse
+
+Die Daten für Leibverhältnisse und Wingolfsverwandtschaften befinden wurden noch nicht in das Wingolfsplattform-System migriert und müssen direkt aus dem Netenviron-Datensatz 2014 übernommen werden.
+
 ## Rückfragen
 
 Bei Rückfragen erstellen Sie bitte ein Issue unter https://github.com/fiedl/wingolfsplattform/issues.
