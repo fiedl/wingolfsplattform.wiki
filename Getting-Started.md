@@ -3,9 +3,10 @@ Die vorliegende Anleitung führt durch die Installation der Entwicklungsumgebung
 **Betriebsystem:**
 
   * Diese Anleitung demonstriert die Installation exemplarisch für die GNU/Linux-Distribution **Ubuntu**.
+  * [[Tipps für Windows 10]]
   * [[Tipps für Arch Linux]]
   * [[Tipps für Gentoo]]
-  * [[Tipps für Mac OS]]
+  * [[Tipps für macOS]]
   * [[Tipps für Umgebung mit Docker]]
 
 ## Einführungs-Video
